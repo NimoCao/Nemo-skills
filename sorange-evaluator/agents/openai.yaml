@@ -1,0 +1,7 @@
+interface:
+  display_name: "SOrange 评测器"
+  short_description: "编排并评测 SOrange 猎头 Agent 产品能力"
+  brand_color: "#F97316"
+  default_prompt: "使用 $sorange-evaluator 先确认评测 scope、最终产物表格、样本量、数据策略、停止规则和评测编排流程，再执行 SOrange 猎头产品评测，输出带评分和证据路径的报告。"
+policy:
+  allow_implicit_invocation: true

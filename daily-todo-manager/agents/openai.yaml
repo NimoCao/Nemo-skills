@@ -1,0 +1,4 @@
+interface:
+  display_name: "目标与待办管理"
+  short_description: "规划目标与过程行动，并管理飞书待办、提醒和现实排期"
+  default_prompt: "使用 $daily-todo-manager 帮我明确目标、转成可执行过程行动，并整理进飞书待办与现实排期。"

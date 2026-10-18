@@ -1,11 +1,19 @@
 ---
 name: adapt-content-platforms
-description: Transform a source article into platform-native publishing packages for Xiaohongshu, WeChat Official Account, and X/Twitter. Use when the user asks to adapt, repurpose, distribute, package, rewrite, or prepare 小红书/公众号/X content, titles, captions, cover ideas, carousel cards, article images, or social posts from a draft, notes, transcript, or long-form idea.
+description: "Transform drafts, notes, transcripts, or video ideas into platform-native publishing packages for Xiaohongshu, WeChat Official Account, and X/Twitter. Also use for standalone 小红书起标题、标题访谈、标题与封面共创: interview the creator about concrete material, audience situations, search intent, and the actual cover, then refine title-cover combinations. Use for 小红书/公众号/X content adaptation, captions, cover ideas, carousel cards, article images, and social posts."
 ---
 
 # 全平台内容自适应
 
-把一篇内容改造成可发布的平台包。默认输出：
+## 选择工作范围
+
+- **小红书标题共创**：用户只想起标题、改标题、通过访谈找标题方向，或结合封面打磨标题时，读取 [标题访谈模块](references/xiaohongshu-title-interview.md)。默认通过短轮对话挖掘素材，结合封面收敛方向；已有信息不重复询问，用户要求直接出稿时按模块的直接出稿分支处理。
+- **平台发布包**：把内容改造成可发布的平台资产，执行下述发布流程。生成小红书标题时也读取标题访谈模块，用已有素材完成判断，只追问影响方向的关键缺口；用户要求一次性交付时直接用有依据的信息出稿。
+- 单独的标题共创以对话、标题候选和封面搭配建议交付，不自动扩成其他平台、正文、HTML 或图片制作任务。下述 HTML、配图数量和固定输出结构适用于发布包；讨论与解释可用正常 Markdown，纯文本限制仅用于可复制发布的文案。
+
+## 发布包交付
+
+将文章、笔记、口述或视频素材改造成可发布的平台包。未指定平台时默认输出：
 - 小红书
 - 微信公众号
 - X / Twitter
@@ -32,6 +40,7 @@ HTML 发布工作台要求：
 
 2. 拆成平台资产
    - 小红书：抓点击，降低阅读门槛，图片要能承载正文重点。
+   - 小红书标题：按[标题访谈模块](references/xiaohongshu-title-interview.md)提炼受众处境、真实细节和点击理由，尽早结合封面，再打磨措辞。
    - 微信公众号：保留完整观点链路，适合深读。
    - X：用自然英文提炼观点钩子，优先 thread。
 
@@ -49,7 +58,7 @@ HTML 发布工作台要求：
 
 ## 小红书图片优先级
 
-默认给 1 张封面图 + 2-5 张内容图。
+制作小红书图文发布包时，默认给 1 张封面图 + 2-5 张内容图。下述图片规格用于新制图文资产；分析已有视频封面时以实际图片为准，不强制套用文字卡或 3:4 模板。
 
 内容图优先级：
 1. 备忘录图：最高优先级。适合大段文字、观点解释、文章摘录、个人判断、像苹果备忘录截图的小红书文字流。以后“小红书文字图”默认优先用这种。
@@ -63,9 +72,9 @@ HTML 发布工作台要求：
 - 适合用 `text-card-renderer` 的 `note` layout 直接导出 SVG + PNG。
 
 小红书标题：
-- 3-5 个，20 个中文字符以内。
-- 覆盖情绪、反差、结果、身份代入、观点判断等不同角度。
-- 标题和封面不要复读，要形成双钩子。
+- 方法、访谈、封面分析和候选收敛统一按[标题访谈模块](references/xiaohongshu-title-interview.md)执行，不先套固定句式。
+- 发布包默认提供 3-5 个候选，20 个中文字符以内；独立标题共创先选方向，再按对话需要提供候选。
+- 标题与封面共同服务一个点击理由，各自补充有用信息；允许必要关键词重复，不强行制造两个互不相关的钩子。
 
 小红书正文：
 - 默认 300-800 字。
@@ -81,6 +90,7 @@ HTML 发布工作台要求：
 
 图片：
 - 封面图：优先 900x383 或等比横版。
+- 观点文、创业复盘、商业判断类封面默认优先使用“深色商业备忘录 / 运营便签”风格：深墨绿或近黑底、米白大标题、金色分割线、珊瑚红小标签、右侧一张倾斜 memo/operating note 小卡承载 2-4 个关键词。避免浅色渐变圆点、模板感留白和泛泛的 AI 氛围图。
 - 正文图：默认 2-4 张，至少 1 张解释型或收藏型信息图。
 - 标注每张图的插入位置、尺寸、来源、文字、brief、生成路径或素材建议。
 
@@ -101,6 +111,8 @@ HTML 发布工作台要求：
 英文要像原生 X 写法，不要逐句硬译中文。每条默认控制在 280 characters 内。
 
 ## 固定输出结构
+
+以下为全平台发布包结构，按用户指定平台裁剪；单独标题共创使用标题访谈模块的交付方式。
 
 HTML 发布工作台
 
@@ -133,6 +145,9 @@ X 图文配图
 X 发布建议
 
 ## 详细规则
+
+小红书标题共创、访谈、受众与搜索意图分析、标题与封面协同，读取：
+[标题访谈模块](references/xiaohongshu-title-interview.md)
 
 需要更细的平台规则、图片类型定义、prompt/brief 模板时，读取：
 `references/platform-spec.md`

@@ -1,4 +1,4 @@
 interface:
   display_name: "全平台内容自适应"
-  short_description: "把长文章一键适配成小红书、公众号与 X/Twitter 发布包，包含正文配图方案。"
-  default_prompt: "请把这篇文章适配成小红书、微信公众号和 X/Twitter 内容包。"
+  short_description: "适配小红书、公众号与 X 发布包，也支持通过访谈结合封面共创小红书标题。"
+  default_prompt: "请使用 $adapt-content-platforms 根据我的需求，将素材适配为所需平台发布包，或通过访谈结合封面共创小红书标题。"

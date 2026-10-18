@@ -1,0 +1,6 @@
+interface:
+  display_name: "循循项目"
+  short_description: "统一路由循循的产品设计、工程开发、运行与部署契约"
+  default_prompt: "Use $xunxun-project to route this XunXun request through the required Design or Development contracts and verify the resulting decision or change."
+policy:
+  allow_implicit_invocation: true

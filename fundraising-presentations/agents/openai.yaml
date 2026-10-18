@@ -1,0 +1,7 @@
+interface:
+  display_name: "融资与演示工作流"
+  short_description: "统一融资叙事、投资人沟通、BP、PPT 制作与飞书交付"
+  brand_color: "#C8FF24"
+  default_prompt: "使用 $fundraising-presentations 统一完成融资叙事、BP 或 PPT 制作，并在需要时交付飞书 PPT 与逐页讲稿。"
+policy:
+  allow_implicit_invocation: true

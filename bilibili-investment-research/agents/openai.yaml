@@ -1,0 +1,4 @@
+interface:
+  display_name: "哔哩哔哩投资研究"
+  short_description: "读取会员动态、核验真实行情并生成账户级买卖策略与知识库归档"
+  default_prompt: "Use $bilibili-investment-research 读取这位哔哩哔哩作者近期会员动态，核验市场数据并更新我的账户策略。"

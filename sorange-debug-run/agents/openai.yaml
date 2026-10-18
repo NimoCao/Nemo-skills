@@ -1,0 +1,6 @@
+interface:
+  display_name: "SOrange Debug Run"
+  short_description: "安全预检、复用、启动并验证 SOrange 桌面调试环境"
+  default_prompt: "Use $sorange-debug-run to safely start or reuse the SOrange desktop debug app."
+policy:
+  allow_implicit_invocation: true

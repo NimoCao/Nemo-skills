@@ -1,0 +1,6 @@
+interface:
+  display_name: "SOrange Project Development"
+  short_description: "按仓库事实源开发并在完成后审查 SOrange 项目改动"
+  default_prompt: "Use $sorange-project-development to implement this SOrange change against current project contracts and review the final diff."
+policy:
+  allow_implicit_invocation: true

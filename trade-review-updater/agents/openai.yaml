@@ -1,0 +1,4 @@
+interface:
+  display_name: "交易复盘更新"
+  short_description: "更新交易复盘表、行情、FIFO、支撑止损和分批止盈。"
+  default_prompt: "更新我的交易复盘表，拉最新行情并计算每笔交易的止盈止损和盈亏状态。"

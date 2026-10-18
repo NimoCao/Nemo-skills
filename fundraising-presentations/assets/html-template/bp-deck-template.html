@@ -1,0 +1,897 @@
+<!doctype html>
+<html lang="zh-CN" data-bp-template="sorange-bp-standard" data-bp-template-version="1">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="generator" content="bp-html-deck">
+    <meta name="bp-deck-title" content="{{BP_DECK_TITLE}}">
+    <title>{{BP_DECK_TITLE}}</title>
+    <style>
+      :root {
+        --bp-width: 1600px;
+        --bp-height: 900px;
+        --bp-bg: #050806;
+        --bp-bg-soft: #08100b;
+        --bp-panel: #0a110c;
+        --bp-panel-strong: #0d1710;
+        --bp-ink: #f3f5ef;
+        --bp-muted: #8d948d;
+        --bp-muted-strong: #aeb4ad;
+        --bp-line: #263127;
+        --bp-line-soft: rgba(200, 255, 36, 0.12);
+        --bp-accent: #c8ff24;
+        --bp-cyan: #27c9d8;
+        --bp-blue: #2aa8ff;
+        --bp-orange: #ff7138;
+        --bp-purple: #a65cff;
+        --bp-font: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", Arial, sans-serif;
+        --bp-page-x: 80px;
+        --bp-page-top: 48px;
+        --bp-page-bottom: 30px;
+        --bp-grid: 64px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        background: #020403;
+        color-scheme: dark;
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-width: var(--bp-width);
+        background: #020403;
+        color: var(--bp-ink);
+        font-family: var(--bp-font);
+        -webkit-font-smoothing: antialiased;
+        text-rendering: geometricPrecision;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .bp-deck {
+        display: grid;
+        justify-items: center;
+        gap: 72px;
+        width: max-content;
+        min-width: 100%;
+        padding: 88px 56px 140px;
+      }
+
+      .bp-slide,
+      .bp-canvas {
+        width: var(--bp-width);
+        height: var(--bp-height);
+      }
+
+      .bp-slide {
+        position: relative;
+        flex: none;
+        overflow: hidden;
+        background: var(--bp-bg);
+        box-shadow: 0 30px 90px rgba(0, 0, 0, 0.52);
+        scroll-margin-block: 72px;
+      }
+
+      .bp-canvas {
+        position: relative;
+        display: grid;
+        grid-template-rows: auto 1fr auto;
+        overflow: hidden;
+        isolation: isolate;
+        padding: var(--bp-page-top) var(--bp-page-x) var(--bp-page-bottom);
+        background:
+          radial-gradient(circle at 87% 8%, rgba(200, 255, 36, 0.075), transparent 34%),
+          linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+          var(--bp-bg);
+        background-size: auto, var(--bp-grid) var(--bp-grid), var(--bp-grid) var(--bp-grid), auto;
+      }
+
+      .bp-header {
+        position: relative;
+        min-height: 144px;
+        padding-right: 90px;
+      }
+
+      .bp-eyebrow {
+        margin: 0;
+        color: var(--bp-muted-strong);
+        font-size: 17px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+
+      .bp-title {
+        max-width: 1320px;
+        margin: 24px 0 0;
+        color: var(--bp-ink);
+        font-size: 50px;
+        font-weight: 800;
+        line-height: 1.14;
+        letter-spacing: -0.035em;
+      }
+
+      .bp-subtitle {
+        max-width: 1240px;
+        margin: 20px 0 0;
+        color: var(--bp-accent);
+        font-size: 22px;
+        font-weight: 700;
+        line-height: 1.35;
+      }
+
+      .bp-content {
+        position: relative;
+        min-height: 0;
+        padding-top: 22px;
+      }
+
+      .bp-content--center {
+        display: flex;
+        align-items: center;
+        padding-top: 0;
+        padding-bottom: 18px;
+      }
+
+      .bp-content--center > * {
+        width: 100%;
+      }
+
+      .bp-footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 40px;
+        color: var(--bp-muted);
+        font-size: 15px;
+        letter-spacing: 0.02em;
+      }
+
+      .bp-page-number {
+        color: var(--bp-ink);
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: 0;
+      }
+
+      .bp-corner-mark {
+        position: absolute;
+        z-index: 4;
+        top: 38px;
+        right: 28px;
+      }
+
+      .sorange-mark {
+        position: relative;
+        display: inline-block;
+        width: 64px;
+        height: 64px;
+        border-radius: 16px;
+        background: #f8faf6;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
+      }
+
+      .sorange-mark__fruit {
+        position: absolute;
+        left: 18px;
+        top: 25px;
+        width: 33px;
+        height: 30px;
+        border-radius: 48% 52% 52% 48%;
+        background: linear-gradient(135deg, #ff9a37, #ff5a1f 68%);
+        transform: rotate(9deg);
+      }
+
+      .sorange-mark__leaf {
+        position: absolute;
+        left: 25px;
+        top: 9px;
+        width: 12px;
+        height: 23px;
+        border-radius: 100% 0 100% 0;
+        background: linear-gradient(180deg, #ff8b30, #ff5a1f);
+        transform: rotate(28deg);
+      }
+
+      .sorange-mark__spark {
+        position: absolute;
+        z-index: 2;
+        left: 28px;
+        top: 34px;
+        width: 15px;
+        height: 15px;
+        background: #ffffff;
+        clip-path: polygon(50% 0, 62% 36%, 100% 50%, 62% 64%, 50% 100%, 38% 64%, 0 50%, 38% 36%);
+      }
+
+      .bp-grid {
+        display: grid;
+        gap: 44px;
+      }
+
+      .bp-grid--3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .bp-grid--4 {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+
+      .bp-grid--2x2 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: repeat(2, minmax(0, 1fr));
+        gap: 30px 34px;
+      }
+
+      .bp-card {
+        position: relative;
+        min-width: 0;
+        border: 1px solid var(--bp-line);
+        background: rgba(8, 16, 11, 0.82);
+        padding: 30px 32px;
+      }
+
+      .bp-card--lime { border-color: rgba(200, 255, 36, 0.62); }
+      .bp-card--cyan { border-color: rgba(39, 201, 216, 0.62); }
+      .bp-card--orange { border-color: rgba(255, 113, 56, 0.62); }
+      .bp-card--purple { border-color: rgba(166, 92, 255, 0.62); }
+
+      .bp-card-kicker {
+        margin: 0 0 18px;
+        color: var(--bp-muted);
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .bp-card-value {
+        margin: 0;
+        color: var(--bp-accent);
+        font-size: 60px;
+        font-weight: 900;
+        line-height: 1;
+        letter-spacing: -0.045em;
+      }
+
+      .bp-card--cyan .bp-card-value { color: var(--bp-blue); }
+      .bp-card--orange .bp-card-value { color: var(--bp-orange); }
+      .bp-card--purple .bp-card-value { color: var(--bp-purple); }
+
+      .bp-card-title {
+        margin: 18px 0 0;
+        color: var(--bp-ink);
+        font-size: 28px;
+        font-weight: 800;
+        line-height: 1.3;
+      }
+
+      .bp-card-copy {
+        margin: 18px 0 0;
+        color: var(--bp-muted-strong);
+        font-size: 19px;
+        line-height: 1.62;
+      }
+
+      .bp-rail {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+        min-height: 58px;
+        border: 1px solid var(--bp-line);
+        background: rgba(8, 16, 11, 0.78);
+        padding: 12px 20px;
+      }
+
+      .bp-rail-index {
+        min-width: 40px;
+        color: var(--bp-accent);
+        font-size: 16px;
+        font-weight: 900;
+      }
+
+      .bp-rail-title {
+        flex: 0 0 320px;
+        color: var(--bp-ink);
+        font-size: 20px;
+        font-weight: 750;
+      }
+
+      .bp-rail-copy {
+        color: var(--bp-muted);
+        font-size: 17px;
+        line-height: 1.4;
+      }
+
+      .bp-split {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        gap: 46px;
+        height: 100%;
+      }
+
+      .bp-split-panel {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+        border: 1px solid var(--bp-line);
+        background: rgba(8, 16, 11, 0.82);
+        padding: 34px 38px;
+      }
+
+      .bp-split-panel--accent {
+        border-color: rgba(200, 255, 36, 0.58);
+        background: rgba(12, 23, 15, 0.92);
+      }
+
+      .bp-split-label {
+        margin: 0;
+        color: var(--bp-accent);
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .bp-split-title {
+        margin: 24px 0 0;
+        font-size: 34px;
+        font-weight: 850;
+        line-height: 1.22;
+      }
+
+      .bp-split-copy {
+        margin: 20px 0 0;
+        color: var(--bp-muted-strong);
+        font-size: 20px;
+        line-height: 1.62;
+      }
+
+      .bp-list {
+        display: grid;
+        gap: 18px;
+        margin: 34px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .bp-list li {
+        position: relative;
+        padding-left: 28px;
+        color: var(--bp-muted-strong);
+        font-size: 19px;
+        line-height: 1.5;
+      }
+
+      .bp-list li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 0.58em;
+        width: 9px;
+        height: 9px;
+        border-radius: 50%;
+        background: var(--bp-accent);
+      }
+
+      .bp-compare-tag {
+        margin-top: auto;
+        border-top: 1px solid var(--bp-line);
+        padding-top: 22px;
+        color: var(--bp-accent);
+        font-size: 18px;
+        font-weight: 800;
+      }
+
+      .bp-timeline {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 18px;
+        height: 100%;
+      }
+
+      .bp-stage {
+        position: relative;
+        min-width: 0;
+        border: 1px solid var(--bp-line);
+        background: rgba(8, 16, 11, 0.8);
+        padding: 30px 28px;
+      }
+
+      .bp-stage:not(:last-child)::after {
+        content: "→";
+        position: absolute;
+        z-index: 2;
+        top: 28px;
+        right: -18px;
+        color: var(--bp-muted);
+        font-size: 25px;
+        font-weight: 700;
+      }
+
+      .bp-stage-index {
+        margin: 0;
+        color: var(--bp-accent);
+        font-size: 26px;
+        font-weight: 900;
+      }
+
+      .bp-stage-title {
+        margin: 24px 0 0;
+        font-size: 27px;
+        font-weight: 850;
+        line-height: 1.3;
+      }
+
+      .bp-stage-time {
+        margin: 18px 0 0;
+        color: var(--bp-accent);
+        font-size: 16px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+      }
+
+      .bp-stage-copy {
+        margin: 18px 0 0;
+        color: var(--bp-muted);
+        font-size: 17px;
+        line-height: 1.55;
+      }
+
+      .bp-hero .bp-canvas {
+        display: block;
+        padding: 0;
+      }
+
+      .bp-hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        width: 67%;
+        height: 100%;
+        padding: 40px 80px;
+      }
+
+      .bp-hero-rule {
+        display: none;
+      }
+
+      .bp-hero .bp-eyebrow {
+        margin: 0 0 44px;
+        color: var(--bp-ink);
+        font-size: 52px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+        text-transform: none;
+      }
+
+      .bp-hero-title {
+        max-width: 940px;
+        margin: 0;
+        color: var(--bp-ink);
+        font-size: 74px;
+        font-weight: 900;
+        line-height: 1.16;
+        letter-spacing: -0.045em;
+      }
+
+      .bp-hero-title strong {
+        color: var(--bp-accent);
+        font-weight: inherit;
+      }
+
+      .bp-hero-subtitle {
+        display: none;
+      }
+
+      .bp-hero-meta {
+        display: none;
+      }
+
+      .bp-hero-visual {
+        position: absolute;
+        z-index: 2;
+        top: 190px;
+        right: 72px;
+        display: grid;
+        place-items: center;
+        width: 460px;
+        height: 560px;
+      }
+
+      .bp-hero-logo {
+        display: block;
+        width: 392px;
+        height: auto;
+        max-height: 560px;
+        object-fit: contain;
+      }
+
+      .bp-hero .bp-footer {
+        display: none;
+      }
+
+      .bp-preview-nav {
+        position: fixed;
+        z-index: 100;
+        right: 28px;
+        bottom: 26px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 999px;
+        background: rgba(5, 8, 6, 0.9);
+        padding: 9px;
+        backdrop-filter: blur(16px);
+      }
+
+      .bp-preview-nav button {
+        display: grid;
+        place-items: center;
+        width: 42px;
+        height: 42px;
+        border: 0;
+        border-radius: 50%;
+        background: var(--bp-panel-strong);
+        color: var(--bp-ink);
+        cursor: pointer;
+      }
+
+      .bp-preview-nav button:hover,
+      .bp-preview-nav button:focus-visible {
+        background: var(--bp-accent);
+        color: var(--bp-bg);
+        outline: none;
+      }
+
+      .bp-preview-counter {
+        min-width: 74px;
+        color: var(--bp-muted);
+        font-size: 15px;
+        font-variant-numeric: tabular-nums;
+        text-align: center;
+      }
+
+      html[data-render-mode="true"] {
+        scroll-behavior: auto !important;
+      }
+
+      html[data-render-mode="true"] body {
+        background: transparent;
+      }
+
+      html[data-render-mode="true"] .bp-deck {
+        display: block;
+        width: var(--bp-width);
+        min-width: var(--bp-width);
+        padding: 0;
+      }
+
+      html[data-render-mode="true"] .bp-slide {
+        margin: 0;
+        box-shadow: none;
+        scroll-margin: 0;
+      }
+
+      html[data-render-mode="true"] [data-export-ignore] {
+        display: none !important;
+      }
+
+      html[data-render-mode="true"] *,
+      html[data-render-mode="true"] *::before,
+      html[data-render-mode="true"] *::after {
+        animation: none !important;
+        caret-color: transparent !important;
+        scroll-behavior: auto !important;
+        transition: none !important;
+      }
+
+      @page {
+        size: 1600px 900px;
+        margin: 0;
+      }
+
+      @media print {
+        html,
+        body {
+          width: 1600px;
+          background: #050806;
+        }
+
+        [data-export-ignore] {
+          display: none !important;
+        }
+
+        .bp-deck {
+          display: block;
+          width: 1600px;
+          min-width: 1600px;
+          padding: 0;
+        }
+
+        .bp-slide {
+          width: 1600px;
+          height: 900px;
+          margin: 0;
+          break-after: page;
+          box-shadow: none;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="bp-deck" data-deck-title="{{BP_DECK_TITLE}}">
+      <!-- BP_SLIDES_START -->
+
+      <!-- BP_LAYOUT:hero START -->
+      <section id="slide-01" class="bp-slide bp-layout bp-hero" data-slide-id="slide-01" data-layout="hero" data-template-id="sorange-bp-standard" data-template-version="1" aria-label="第 1 页，共 4 页">
+        <div class="bp-canvas" data-export-slide>
+          <div class="bp-hero-copy">
+            <div class="bp-hero-rule" aria-hidden="true"></div>
+            <p class="bp-eyebrow" data-slot="eyebrow">从招聘 Agent 切入</p>
+            <h1 class="bp-hero-title" data-slot="title">让 <strong>AI</strong> 真正成为企业劳动力</h1>
+          </div>
+
+          <div class="bp-hero-visual" data-slot="visual">
+            <img class="bp-hero-logo" data-role="brand-mark" src="assets/sorange-cover-mark.png" width="755" height="1048" alt="SOrange Logo" draggable="false">
+          </div>
+
+        </div>
+
+        <aside class="speaker-notes" hidden data-export-ignore>
+          <p data-speaker-notes>Hero 页只承担开场、章节切换或结束收束。标题控制在两行内，不叠加卡片、流程和大段证据。</p>
+          <h2>[Sources]</h2>
+          <ul data-sources><li>SOrange 官方封面 Logo：assets/sorange-cover-mark.png；其余为模板示例，正式 BP 替换为公司批准口径。</li></ul>
+        </aside>
+      </section>
+      <!-- BP_LAYOUT:hero END -->
+
+      <!-- BP_LAYOUT:grid START -->
+      <section id="slide-02" class="bp-slide bp-layout" data-slide-id="slide-02" data-layout="grid" data-template-id="sorange-bp-standard" data-template-version="1" aria-label="第 2 页，共 4 页">
+        <div class="bp-canvas" data-export-slide>
+          <div class="bp-corner-mark" aria-hidden="true">
+            <span class="sorange-mark"><span class="sorange-mark__fruit"></span><span class="sorange-mark__leaf"></span><span class="sorange-mark__spark"></span></span>
+          </div>
+
+          <header class="bp-header">
+            <p class="bp-eyebrow" data-slot="eyebrow">01 | EVIDENCE</p>
+            <h2 class="bp-title" data-slot="title">三个证据共同指向：招聘 Agent 已进入真实交付</h2>
+            <p class="bp-subtitle" data-slot="subtitle">一页只保留能推动投资判断的关键数字，不把所有运营数据都搬上来</p>
+          </header>
+
+          <div class="bp-content bp-content--center" data-slot="body">
+            <div class="bp-grid bp-grid--3">
+              <article class="bp-card bp-card--lime">
+                <p class="bp-card-kicker">USER SIGNAL</p>
+                <p class="bp-card-value">100+</p>
+                <h3 class="bp-card-title">注册用户</h3>
+                <p class="bp-card-copy">口径写清楚，说明用户完成了什么动作，以及它为何代表真实需求。</p>
+              </article>
+              <article class="bp-card bp-card--cyan">
+                <p class="bp-card-kicker">CUSTOMER SIGNAL</p>
+                <p class="bp-card-value">8 家</p>
+                <h3 class="bp-card-title">企业正在服务</h3>
+                <p class="bp-card-copy">强调产品已经进入真实企业流程，而不是只有试用、访问或意向。</p>
+              </article>
+              <article class="bp-card bp-card--orange">
+                <p class="bp-card-kicker">DELIVERY SIGNAL</p>
+                <p class="bp-card-value">4→1 天</p>
+                <h3 class="bp-card-title">首位候选人进一面</h3>
+                <p class="bp-card-copy">把周期、行业和起止节点写完整，让数字能够被复核。</p>
+              </article>
+            </div>
+          </div>
+
+          <footer class="bp-footer" data-slot="footer">
+            <span>SORANGE.AI</span>
+            <span class="bp-page-number"><span data-page-current>2</span></span>
+          </footer>
+        </div>
+
+        <aside class="speaker-notes" hidden data-export-ignore>
+          <p data-speaker-notes>Grid 用于指标、商业模式、团队、客户和融资用途。默认三栏，也可改为两栏、四栏或 2×2，但一页只表达一个结论。</p>
+          <h2>[Sources]</h2>
+          <ul data-sources><li>模板占位数据；正式使用时替换为可核验来源。</li></ul>
+        </aside>
+      </section>
+      <!-- BP_LAYOUT:grid END -->
+
+      <!-- BP_LAYOUT:split START -->
+      <section id="slide-03" class="bp-slide bp-layout" data-slide-id="slide-03" data-layout="split" data-template-id="sorange-bp-standard" data-template-version="1" aria-label="第 3 页，共 4 页">
+        <div class="bp-canvas" data-export-slide>
+          <div class="bp-corner-mark" aria-hidden="true">
+            <span class="sorange-mark"><span class="sorange-mark__fruit"></span><span class="sorange-mark__leaf"></span><span class="sorange-mark__spark"></span></span>
+          </div>
+
+          <header class="bp-header">
+            <p class="bp-eyebrow" data-slot="eyebrow">02 | POSITIONING</p>
+            <h2 class="bp-title" data-slot="title">同一条工作链，可以对应两种客户购买方式</h2>
+            <p class="bp-subtitle" data-slot="subtitle">责任边界不同，但人才、工作过程和结果证据来自同一个 Agent 系统</p>
+          </header>
+
+          <div class="bp-content" data-slot="body">
+            <div class="bp-split">
+              <article class="bp-split-panel">
+                <p class="bp-split-label">效率付费</p>
+                <h3 class="bp-split-title">客户保留最终决策与结果责任</h3>
+                <p class="bp-split-copy">Agent 深度进入上下文和真实工作流，客户为更低成本、更快速度和更高人效付费。</p>
+                <ul class="bp-list">
+                  <li>软件订阅与服务周期</li>
+                  <li>按使用量或席位计费</li>
+                  <li>客户掌握最后决策</li>
+                </ul>
+                <p class="bp-compare-tag">购买数字员工带来的效率提升</p>
+              </article>
+
+              <article class="bp-split-panel bp-split-panel--accent" data-slot="visual">
+                <p class="bp-split-label">结果付费</p>
+                <h3 class="bp-split-title">SOrange 运营 Agent，并承担更多交付责任</h3>
+                <p class="bp-split-copy">当任务可监控、可复核、可接管时，同一套系统可以对推荐、面试、入职等结果负责。</p>
+                <ul class="bp-list">
+                  <li>按推荐、面试或入职计费</li>
+                  <li>过程证据与失败恢复</li>
+                  <li>人类复核和异常接管</li>
+                </ul>
+                <p class="bp-compare-tag">购买可以验收的职业结果</p>
+              </article>
+            </div>
+          </div>
+
+          <footer class="bp-footer" data-slot="footer">
+            <span>SORANGE.AI</span>
+            <span class="bp-page-number"><span data-page-current>3</span></span>
+          </footer>
+        </div>
+
+        <aside class="speaker-notes" hidden data-export-ignore>
+          <p data-speaker-notes>Split 用于左右比较、产品截图、前后状态或一个判断配一个主视觉。局部图片只能进入 visual 槽位，不能覆盖整页。</p>
+          <h2>[Sources]</h2>
+          <ul data-sources><li>模板示例；正式 BP 替换为批准后的商业模式口径。</li></ul>
+        </aside>
+      </section>
+      <!-- BP_LAYOUT:split END -->
+
+      <!-- BP_LAYOUT:canvas START -->
+      <section id="slide-04" class="bp-slide bp-layout" data-slide-id="slide-04" data-layout="canvas" data-template-id="sorange-bp-standard" data-template-version="1" aria-label="第 4 页，共 4 页">
+        <div class="bp-canvas" data-export-slide>
+          <div class="bp-corner-mark" aria-hidden="true">
+            <span class="sorange-mark"><span class="sorange-mark__fruit"></span><span class="sorange-mark__leaf"></span><span class="sorange-mark__spark"></span></span>
+          </div>
+
+          <header class="bp-header">
+            <p class="bp-eyebrow" data-slot="eyebrow">03 | ROADMAP</p>
+            <h2 class="bp-title" data-slot="title">18 个月只跨三道阶段门槛，再进入跨行业复制</h2>
+            <p class="bp-subtitle" data-slot="subtitle">Canvas 用于流程、时间线、表格、架构和竞争格局；所有结构仍由 HTML/CSS 组成</p>
+          </header>
+
+          <div class="bp-content" data-slot="body">
+            <div class="bp-timeline" data-slot="visual">
+              <article class="bp-stage">
+                <p class="bp-stage-index">01</p>
+                <h3 class="bp-stage-title">产品打磨</h3>
+                <p class="bp-stage-time">0–3 个月</p>
+                <p class="bp-stage-copy">先让个人用户高频使用，跑通工具和结果服务的双模式。</p>
+              </article>
+              <article class="bp-stage">
+                <p class="bp-stage-index">02</p>
+                <h3 class="bp-stage-title">企业交付</h3>
+                <p class="bp-stage-time">3–9 个月</p>
+                <p class="bp-stage-copy">补齐企业上下文、权限、审计、Runtime 和商业化能力。</p>
+              </article>
+              <article class="bp-stage">
+                <p class="bp-stage-index">03</p>
+                <h3 class="bp-stage-title">规模复制</h3>
+                <p class="bp-stage-time">9–18 个月</p>
+                <p class="bp-stage-copy">验证企业交付可复制，形成稳定获客和单位经济模型。</p>
+              </article>
+              <article class="bp-stage">
+                <p class="bp-stage-index">04</p>
+                <h3 class="bp-stage-title">行业扩张</h3>
+                <p class="bp-stage-time">阶段门槛后</p>
+                <p class="bp-stage-copy">复用理解人、沟通、跟进和结果验证能力，进入销售与营销。</p>
+              </article>
+            </div>
+          </div>
+
+          <footer class="bp-footer" data-slot="footer">
+            <span>SORANGE.AI</span>
+            <span class="bp-page-number"><span data-page-current>4</span></span>
+          </footer>
+        </div>
+
+        <aside class="speaker-notes" hidden data-export-ignore>
+          <p data-speaker-notes>Canvas 是结构页，不是自由画板。优先使用共享 rail、stage、table 和 flow 组件；如果结构超过一个主结论，拆页。</p>
+          <h2>[Sources]</h2>
+          <ul data-sources><li>模板示例；阶段目标和时间范围需由公司确认。</li></ul>
+        </aside>
+      </section>
+      <!-- BP_LAYOUT:canvas END -->
+
+      <!-- BP_SLIDES_END -->
+    </main>
+
+    <nav class="bp-preview-nav" data-export-ignore aria-label="幻灯片预览导航">
+      <button type="button" data-nav="prev" aria-label="上一页">←</button>
+      <span class="bp-preview-counter" aria-live="polite">1 / 4</span>
+      <button type="button" data-nav="next" aria-label="下一页">→</button>
+    </nav>
+
+    <script>
+      (() => {
+        const params = new URLSearchParams(window.location.search);
+        const isRenderMode = params.get("render") === "1";
+        if (isRenderMode) document.documentElement.dataset.renderMode = "true";
+
+        const slides = Array.from(document.querySelectorAll(".bp-slide[data-slide-id]"));
+        const counter = document.querySelector(".bp-preview-counter");
+        let currentIndex = 0;
+
+        const updateCounter = (index) => {
+          currentIndex = Math.max(0, Math.min(index, slides.length - 1));
+          if (counter) counter.textContent = `${currentIndex + 1} / ${slides.length}`;
+        };
+
+        const goToSlide = (index, behavior = "smooth") => {
+          if (!slides.length) return;
+          const nextIndex = Math.max(0, Math.min(index, slides.length - 1));
+          updateCounter(nextIndex);
+          const slide = slides[nextIndex];
+          if (!isRenderMode) {
+            slide.scrollIntoView({ behavior, block: "start", inline: "center" });
+            history.replaceState(null, "", `#${slide.dataset.slideId}`);
+          }
+        };
+
+        if (!isRenderMode && slides.length) {
+          const hashId = decodeURIComponent(window.location.hash.slice(1));
+          const hashIndex = slides.findIndex((slide) => slide.dataset.slideId === hashId);
+          if (hashIndex >= 0) requestAnimationFrame(() => goToSlide(hashIndex, "auto"));
+          else updateCounter(0);
+
+          document.querySelector('[data-nav="prev"]')?.addEventListener("click", () => goToSlide(currentIndex - 1));
+          document.querySelector('[data-nav="next"]')?.addEventListener("click", () => goToSlide(currentIndex + 1));
+          window.addEventListener("keydown", (event) => {
+            const keyMap = {
+              ArrowLeft: currentIndex - 1,
+              PageUp: currentIndex - 1,
+              ArrowRight: currentIndex + 1,
+              PageDown: currentIndex + 1,
+              Home: 0,
+              End: slides.length - 1,
+            };
+            if (!(event.key in keyMap)) return;
+            event.preventDefault();
+            goToSlide(keyMap[event.key]);
+          });
+        }
+
+        window.__BP_READY__ = (async () => {
+          if (document.fonts?.ready) await document.fonts.ready;
+          await Promise.all(Array.from(document.images).map(async (image) => {
+            if (!image.complete) {
+              await new Promise((resolve, reject) => {
+                image.addEventListener("load", resolve, { once: true });
+                image.addEventListener("error", reject, { once: true });
+              });
+            }
+            if (typeof image.decode === "function") await image.decode();
+          }));
+          await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+          return true;
+        })();
+      })();
+    </script>
+  </body>
+</html>

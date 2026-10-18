@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR 功能与回退审查"
+  short_description: "沿完整用户链路审查 PR，区分设计与回退，并验证修复和交付边界"
+  default_prompt: "使用 $review-pr-regressions 系统审查这个 PR，说明功能变化、有意设计、确认的回退和未验证风险，完成约定范围后集中报告。"

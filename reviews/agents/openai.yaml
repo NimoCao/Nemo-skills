@@ -1,0 +1,4 @@
+interface:
+  display_name: "Reviews 智能评审"
+  short_description: "统一评审 BP、VC、投资人材料、产品与技术架构"
+  default_prompt: "Use $reviews to select the financing or red-team review path and evaluate this artifact."

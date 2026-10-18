@@ -1,0 +1,4 @@
+interface:
+  display_name: "SOrange 官网生产发布"
+  short_description: "安全构建、部署并验证 SOrange 官网生产环境变更"
+  default_prompt: "使用 $deploy-sorange-website 将当前官网改动安全发布到生产并验证线上结果。"

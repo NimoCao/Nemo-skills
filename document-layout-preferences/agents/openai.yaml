@@ -1,0 +1,4 @@
+interface:
+  display_name: "合同与报价单排版偏好"
+  short_description: "沿用用户手调的中文合同与报价单规范，处理分组留白、下划线和签署区。"
+  default_prompt: "使用 $document-layout-preferences，按照我已确认的排版偏好制作或调整这份中文合同与报价单。"

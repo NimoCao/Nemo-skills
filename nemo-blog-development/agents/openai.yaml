@@ -1,0 +1,4 @@
+interface:
+  display_name: "Nemo 博客开发与部署"
+  short_description: "修改 Nemo 单文件博客，备份并部署至阿里云 OSS，核验正式域名"
+  default_prompt: "使用 $nemo-blog-development 更新我的个人博客，并部署到 nemocao.com。"

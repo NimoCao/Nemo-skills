@@ -35,6 +35,16 @@ The script writes a sibling `.svg` beside the PNG.
 
 For 小红书文字图, default to `note` unless the content is clearly a table, checklist, matrix, framework, or comparison.
 
+## Preferred WeChat Cover Style
+
+For 公众号封面 on opinion essays, startup reflections, business/product judgment, or AI methodology, prefer a custom deterministic SVG in a “dark business memo / operating note” style when the built-in `cover` layout feels too generic:
+- Size: `900x383`.
+- Background: deep ink green or near-black, with subtle darker wave/plane, not a light gradient.
+- Typography: large warm-white Chinese title on the left, gold divider/underline, small coral topic pill.
+- Right side: a slightly tilted cream memo card labeled like `OPERATING NOTE`, containing 2-4 short keywords, crossed-out emotional drivers, or a compact evidence checklist.
+- Palette: deep green `#10231F`, warm white `#FFF7E5`, gold `#F2D28A`, coral `#E5644D`, cream memo paper.
+- Avoid pale template posters, decorative circles, generic AI glow, and oversized empty space.
+
 ## Minimal Note Spec
 
 ```json

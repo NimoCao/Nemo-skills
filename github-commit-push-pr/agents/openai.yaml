@@ -1,0 +1,7 @@
+interface:
+  display_name: "GitHub 提交与 PR"
+  short_description: "安全完成同步、测试、提交、推送并创建 GitHub PR"
+  default_prompt: "Use $github-commit-push-pr to safely validate, commit, push, and open a pull request for this project."
+
+policy:
+  allow_implicit_invocation: true
