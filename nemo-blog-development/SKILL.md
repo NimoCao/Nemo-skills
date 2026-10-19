@@ -1,38 +1,33 @@
 ---
 name: nemo-blog-development
-description: "通过本地 nemo CLI 开发、更新、发布和核验 Nemo 个人博客 nemocao.com。用于博客内容、布局、图片、交互修改及阿里云 OSS 部署排查。保持单文件 HTML；不用于其他网站或 Sites/Pages。"
+description: "安装、授权和使用随 Skill 分发的 nemo CLI，跨电脑开发、更新、发布及核验 Nemo 个人博客 nemocao.com。用于博客内容、布局、图片、交互修改与阿里云 OSS 发布排查；保持单文件 HTML。"
 ---
 
-# Nemo 博客开发与部署
+# Nemo 博客 CLI
 
-## 项目与边界
+这个 Skill 随附 `scripts/cli/` CLI、`scripts/install.py` 安装器与 `assets/workspace/` 博客源文件种子。每台电脑首次安装并导入自己的发布授权，之后使用同一套 `nemo` 命令。安装、迁移、凭据导入或排障时读 [CLI 使用说明](references/cli.md)。不依赖原电脑的用户目录、外置 SDK 或阿里云 CLI 默认凭据。
 
-- 先读 `/Users/gangzi/Desktop/Nemo/AGENTS.md`，以它的当前配置为准。工作目录显式设为 `/Users/gangzi/Desktop/Nemo`。
-- 内容源为 `content/` 的 Markdown 与 JSON；布局、样式、脚本及内嵌图片源为 `blog_cli/theme/`。`nemocao.html` 是构建结果，发布副本是 `output/blog-deploy/index.html`。保留单文件 HTML、内嵌资源及 hash 路由，不迁移至 Sites/Pages。
-- 保持安静、留白、有意义的少量文字；除非用户要求，不顺带重做设计或增加栏目。两只狗为泽泽（柴犬）与刚子（金毛）。
-- HTML 的模板和 base64 图片可能在一个很长的行内。用解析器或有界片段检查，避免输出完整 HTML、图片数据和庞大 diff。
-- 正式账号 `c715724832-aliyun` / `1475215374036194`；Bucket `nemocao-web`，香港 `oss-cn-hongkong`。不要使用 CLI 默认账号、旧 `nemocao-blog` 或其他 Bucket。
-- Bucket 私有，仅 `index.html` 公共读。例行发布只更新该对象，不修改 DNS、证书、整桶 ACL 或网站配置，不购买附加服务。
-- 凭据从 macOS 钥匙串读取：service `codex.nemo.aliyun.accesskey`，account `nemo-blog-deployment`。不得打印或写入项目、日志、网页、Git。
+## 启动与项目定位
 
-## 更新流程
+- 第一次使用：在本 Skill 目录执行 `python3 scripts/install.py`；Windows 使用 `python scripts/install.py`。依赖由 Skill 自己的 `.venv` 管理；安装器提示命令入口及 PATH 配置，并在缺少项目时初始化默认工作区。
+- 需要自选目录时，用 `nemo init <项目目录>` 初始化，再用 `nemo config set-project <项目目录>` 设为默认。已有项目可在安装时传 `--project <项目目录>`，或用 `nemo --project <项目目录> status` 检查，不重新初始化或覆盖。
+- 项目选择优先级：`--project` → 环境变量 `NEMO_PROJECT` → 本机保存的默认项目。工作前检查所选项目的 `AGENTS.md`（若存在）与 `nemo status`，避免编辑另一份工作副本。
+- `nemo init <项目目录> --from <源文件导出目录>` 可接续另一台电脑的完整内容。内置种子是随版本分发的公开快照；它不会自动同步后来在线上发布的文章。先核对 `nemo status --live`，需要时从最新工作电脑导出并转移源文件。
+- 新电脑发布前执行 `nemo auth login`、`nemo doctor --check-auth`。登录是导入 AccessKey，不是阿里云网页 OAuth。凭据由每台电脑单独保管，不随 Skill 或工作区导出。
 
-1. 用户已于 2026-10-12 授权：要求把观点、短想法或文章发布、添加、更新到 Nemo 博客时，完成相应内容修改后直接上线，无需再次确认。明确要求草稿、仅本地修改或预览时按该要求处理；这项授权仅覆盖用户本次指定的博客内容。
-2. 用 `nemo list` 找到内容 ID；内容修改走 CLI 或相应的 Markdown/JSON，布局修改走 `blog_cli/theme/`。编辑前保留修改文件的备份；CLI 备份在 `.nemo-backups/`。不要直接改生成的 `nemocao.html` 或发布副本。
-3. 按需求核对所有相关路由。保留品牌的 `#/` 首页入口。查看小范围 diff 或修改前后摘要，不输出内嵌图片。
-4. 用 `nemo build` 验证模板、内嵌图片及内部路由并生成 HTML；脚本修改另检查 JavaScript 语法。布局或交互改动还需通过可用的浏览器控制能力验证相应页面与手机布局；工具不可用时明确报告未完成视觉核验，不声称通过。
-5. 对发布、添加、更新到博客的内容请求，按上述持续授权执行 `nemo publish` 并核验线上结果；草稿或本地预览请求交付本地结果。不要重复询问发布确认。
+## 内容与开发
 
-## 工具命令
+- 源文件是项目的 `content/` Markdown、JSON 与 `blog_cli/theme/` 模板、样式、脚本和内嵌图片。`nemocao.html`、`output/blog-deploy/index.html` 是生成结果，不直接编辑。
+- 保留单文件 HTML、内嵌资源、hash 路由及 `#/` 首页入口。保持安静、留白和少量有意义的文字；未经用户要求不顺带重做设计或增加栏目。泽泽是柴犬，刚子是金毛。
+- 编辑前备份涉及的源文件；CLI 自动备份位于项目的 `.nemo-backups/`。HTML 与图片可能占据很长的单行，使用解析器或有界片段检查，避免输出完整内嵌图片及庞大 diff。
+- 用 `nemo list` 定位 ID。正文走 CLI 或 Markdown/JSON，布局与交互走 `blog_cli/theme/`。新建默认草稿，`--ready` 或 `nemo ready ID` 表示进入下次发布。
+- 用 `nemo build` 验证模板、图片引用及内部路由。脚本修改另检查 JavaScript 语法；布局与交互还需检查有关路由及手机布局。浏览器能力不可用时说明视觉核验的实际限制。
 
-CLI 已安装为 `/Users/gangzi/.local/bin/nemo`，可从任意工作目录调用；PATH 缺少命令时用绝对路径。按需读取 [CLI 使用说明](/Users/gangzi/Desktop/Nemo/blog_cli/README.md)。
-
-```bash
+```sh
 nemo list
-nemo new "文章标题" --slug article-id --file /path/to/article.md
-nemo note "想法标题" --text "正文"
-nemo edit article-id
-nemo ready article-id
+nemo new "文章标题" --slug article-id --file /path/to/article.md --ready
+nemo note "想法标题" --text "正文" --ready
+nemo image /path/to/photo.jpg --name photo.jpg
 nemo preview --drafts
 nemo build
 nemo publish --dry-run
@@ -40,18 +35,23 @@ nemo publish
 nemo status --live
 ```
 
-新增内容默认草稿，`ready` 标为待发布，`publish` 排除草稿。用户要求把所提供的观点或文章发布、添加、更新到博客时，使用 `--ready` 并直接发布，不额外要求确认。首页文案用 `nemo set`，作品用 `nemo work`，图片用 `nemo image`；AI 简报用 `nemo ai --source`，目前是手动整理。
+首页文案用 `nemo set`，作品用 `nemo work`；AI 简报用 `nemo ai --source`，目前为手动整理。`nemo image` 输出 `asset:` Markdown，图片内嵌后仍只有一个 HTML。
 
-`nemo publish --dry-run` 构建并检查账号、区域、权限及文件差异，不上传。`nemo publish` 复用项目外的官方 SDK 与钥匙串，备份远端旧 HTML，只上传 `index.html`，核对两个域名 HTTPS GET 的完整 SHA256，成功后更新 `.nemo-state.json`。`nemo status --live` 只核对线上内容，不上传。旧 `scripts/publish.py` 保留作历史工具，日常发布使用 CLI，避免两套源文件维护方式混用。
+## 授权与发布边界
 
-构建若提示 HTML 有外部修改，先核对生成文件与模板的真实差异，把授权范围内的改动同步回内容源或模板再构建；不要直接重置指纹或覆盖其他任务尚未合入的修改。
+- 用户于 2026-10-12 授权：要求把观点、短想法或文章发布、添加、更新到 Nemo 博客时，完成相应修改后直接 `nemo publish` 并核验，无需再次确认。草稿、本地修改或预览按本次要求处理。持续授权只覆盖本次指定的博客内容；安装、打包、迁移 CLI 本身不构成发布新内容的指令。
+- 正式账号为 `c715724832-aliyun` / `1475215374036194`；Bucket `nemocao-web`，区域 `oss-cn-hongkong`。Bucket 私有，仅 `index.html` 公共读；正式域名为 `nemocao.com`、`www.nemocao.com`。
+- 发布只替换现有 `index.html`，核对账号、区域、ACL，备份原对象，并以 HTTPS GET 核对两个域名完整 SHA256。不修改 DNS、证书、整桶 ACL 或网站配置，不购买附加服务，不使用其他账号的默认凭据。
+- 发布会检查工作区保存的线上基线。远端已被其他电脑更新、基线缺失或账号不符时停止；先取得最新源文件并合并本次修改，不重置指纹或绕过冲突检查强行覆盖。
+- 同一时刻只从一台电脑发布。基线检查用于发现旧源码，不是分布式锁，不能保证两台电脑同时上传时的原子互斥。
+- 如果生成 HTML 有 CLI 之外的修改，先确认差异，把授权范围内的改动合回内容或模板；保留其他任务的未完成修改。
+- 凭据不得出现在聊天、Git、内容、导出目录或日志。使用隐藏输入或受控的标准输入导入；不把密钥作为命令参数。系统凭据库不可用时，可由用户选择本机文件存储，并按说明限制文件访问。
+- 不上传整个 `output/`、备份或导出目录。证书及私钥不属于博客内容；CLI 不负责续期、创建定时任务或自动采集。
 
-- 不上传整个 `output` 目录；其中有备份、部署状态等非公开文件。证书和私钥位于项目外，不属于博客资源。
-- 正式域名用 **GET** 验证；私有 Bucket 的 HEAD 可能返回 403，不能据此判定网页不可用。缓存为 300 秒，核验使用 `?v=<hash>`；必要时提示用户刷新。
-- 核验失败时检查 GET 状态、目标账号和对象 hash。不要自动切换账号、改 DNS 或放宽权限。明确区分上传成功与线上核验成功。
-- 回滚需用户授权：先备份现有内容源与模板，恢复指定的已知正常版本并重新构建发布；仅有旧 HTML 备份时需先将其页面与资源合入模板，确保之后的 CLI 构建不会又覆盖回滚结果。
-- HTTPS 续期工具在 `/Users/gangzi/.local/share/nemo-deploy/`，需单独按实际证书状态处理，不在普通页面修改中重装证书或创建定时任务。
+发布失败时区分上传与线上核验：文件可能已上传，用 `nemo status --live` 核对。域名用 GET，私有 Bucket 的 HEAD 403 不代表网站不可访问。核验使用缓存穿透参数；不要通过切换账号、放宽权限或改 DNS 解决错误。
+
+回滚需要用户指定目标版本并授权。先备份现有源文件，再恢复源文件和模板、构建及发布；只有旧 HTML 时，应先将它恢复为可持续构建的源文件，避免下次构建覆盖回滚结果。
 
 ## 交付
 
-简要说明具体改动、上线是否核验通过，链接到正式网站。遇到部分失败时说明已完成哪一步以及实际阻碍；不要把上传等同于全站可用。
+简要说明具体改动、当前项目与是否已上线核验，附 [正式博客](https://nemocao.com)。安装或迁移任务说明新电脑下一步、授权方式及源文件版本；不把依赖安装成功等同于具备发布权限，也不把上传成功等同于两个域名核验成功。

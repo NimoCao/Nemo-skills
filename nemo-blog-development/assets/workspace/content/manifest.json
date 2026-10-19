@@ -1,0 +1,100 @@
+{
+  "version": 1,
+  "about_original_sha256": "79e5d0376870d93a7944b3adb68789aabf7ab64c846fab077a06db4140edd27f",
+  "entries": [
+    {
+      "kind": "articles",
+      "slug": "august-ai-agent-organization",
+      "title": "8月的思考：AI、Agent与组织",
+      "file": "articles/august-ai-agent-organization.md",
+      "status": "published",
+      "date": "",
+      "excerpt": "从关系与责任，到招聘、组织协作和 Agent 的长期位置。2026年8月的一组阶段性判断。",
+      "category": "创业思考",
+      "url": "",
+      "source": "",
+      "download": ""
+    },
+    {
+      "kind": "notes",
+      "slug": "new-ai-old-needs",
+      "title": "AI 时代的另一种产品",
+      "file": "notes/new-ai-old-needs.md",
+      "status": "published",
+      "date": "2026-10-13",
+      "excerpt": "",
+      "category": "",
+      "url": "",
+      "source": "",
+      "download": ""
+    },
+    {
+      "kind": "notes",
+      "slug": "cultivate-a-swarm-agent",
+      "title": "用培养者思维，养成一个群体 Agent",
+      "file": "notes/cultivate-a-swarm-agent.md",
+      "status": "published",
+      "date": "2026-10-12",
+      "excerpt": "",
+      "category": "",
+      "url": "",
+      "source": "",
+      "download": ""
+    },
+    {
+      "kind": "notes",
+      "slug": "dissatisfaction-and-aggression",
+      "title": "关于不满与攻击性",
+      "file": "notes/dissatisfaction-and-aggression.md",
+      "status": "published",
+      "date": "2026-10-12",
+      "excerpt": "",
+      "category": "",
+      "url": "",
+      "source": "",
+      "download": ""
+    },
+    {
+      "kind": "articles",
+      "slug": "give-machine-a-thought",
+      "title": "给机器一个念头",
+      "file": "articles/give-machine-a-thought.md",
+      "status": "published",
+      "date": "2026-10-08",
+      "excerpt": "没有人向它提问时，一个 AI 能否从自己的经历中，想起值得思考的问题？",
+      "category": "随笔",
+      "url": "",
+      "source": "",
+      "download": ""
+    },
+    {
+      "kind": "works",
+      "slug": "this-site",
+      "title": "nemocao.com",
+      "file": "works/this-site.md",
+      "status": "published",
+      "date": "",
+      "excerpt": "一个慢慢记录立体的我的地方。",
+      "category": "个人网站",
+      "url": "",
+      "source": "",
+      "download": "",
+      "original_digest": "f98f89a27f8b06247d5abed6263050bb0991c16406115a486f45a57742f5f445"
+    }
+  ],
+  "original_ids": {
+    "articles": [
+      "time",
+      "meaning"
+    ],
+    "notes": [
+      "recording",
+      "company",
+      "feeling"
+    ],
+    "works": [
+      "this-site"
+    ],
+    "ai": []
+  }
+}

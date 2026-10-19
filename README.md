@@ -31,7 +31,7 @@ Nemo 的 AI Skills 工具箱。
 | `guided-writer` | Helps users write articles by conducting an interactive Q&A session to gather ideas and inspiration. Once enough info is gathered, synthesizes the material and invokes insight-essay-writer to produce the final Nemo-style insight essay, then generates platform-specific title options. Invoke when user wants to write an article but lacks inspiration or tends to diverge. |
 | `hyperframes` | Create video compositions, animations, title cards, overlays, captions, voiceovers, audio-reactive visuals, and scene transitions in HyperFrames HTML. Use when asked to build any HTML-based video content, add captions or subtitles synced to audio, generate text-to-speech narration, create audio-reactive animation (beat sync, glow, pulse driven by music), add animated text highlighting (marker sweeps, hand-drawn circles, burst lines, scribble, sketchout), or add transitions between scenes (crossfades, wipes, reveals, shader transitions). Covers composition authoring, timing, media, and the full video production workflow. For dev-loop CLI commands (init, lint, inspect, preview, render) see the hyperframes-cli skill; for asset preprocessing commands (tts, transcribe, remove-background) see the hyperframes-media skill. |
 | `insight-essay-writer` | Write or polish Chinese insight essays from a user's existing ideas, notes, scattered judgments, or rough outline. Use when the user wants a complete article in Nemo's reflective, judgment-driven writing style: clear thesis, phenomenon observation, why-it-matters reasoning, concrete examples, moderate sentence granularity, and a calm but opinionated tone. Do not use for interview-style idea extraction; use guided-writer first if the user's idea is still vague. |
-| `nemo-blog-development` | 通过本地 nemo CLI 开发、更新、发布和核验 Nemo 个人博客 nemocao.com。用于博客内容、布局、图片、交互修改及阿里云 OSS 部署排查。保持单文件 HTML；不用于其他网站或 Sites/Pages。 |
+| `nemo-blog-development` | 自带可安装 Nemo CLI、公开博客快照、每机授权与环境诊断，跨电脑管理和发布 nemocao.com 单文件博客。 |
 | `personal-trainer` | Act as a complete, evidence-based personal trainer AND nutritionist coach for one athlete. Programmes training with RPE-based progressive overload, logs sessions, tracks progress, calculates nutrition targets (TDEE/macros), builds meal plans, and maintains a persistent athlete profile + lift log across conversations. Use whenever the user wants: a training programme, to log a workout, progress/plateau analysis, an exercise swap or deload, calorie/macro targets, a meal plan, fat-loss/cutting advice, supplement guidance, or general gym + diet coaching. |
 | `review-pr-regressions` | 系统审查 PR 或版本升级的功能变化、设计意图和回退，覆盖完整用户链路、异步状态、数据迁移及跨仓兼容，并在用户授权修复时验证修复。适用于合并前审查或升级回退排查，不用于普通编码任务的无关全面审计。 |
 | `reviews` | Review artifacts with automatic intent routing and decision-ready findings. Use when the user asks to review, evaluate, challenge, audit, pressure-test, 查漏补缺, 帮我看看, or 给意见 on a BP/business plan, pitch deck, fundraising narrative, VC firm or partner, investor update, board material, product or system architecture, technical design, implementation plan, migration, workflow, code change, or any artifact whose review intent is unclear. Route fundraising and investor cases through the internal financing module; route product, architecture, technical, risk, and general cases through the internal red-team module, which is also the fallback. |
@@ -43,6 +43,19 @@ Nemo 的 AI Skills 工具箱。
 | `video-use` | Edit any video by conversation. Transcribe, cut, color grade, generate overlay animations, burn subtitles — for talking heads, montages, tutorials, travel, interviews. No presets, no menus. Ask questions, confirm the plan, execute, iterate, persist. Production-correctness rules are hard; everything else is artistic freedom. |
 | `weread-skills` | 微信读书助手 — 搜索书籍、管理书架、查看笔记划线、浏览书评、阅读统计、发现推荐好书 |
 | `xunxun-project` | Route any request about the XunXun/循循 product or repository through its design and development contracts. Use for product, UX, information architecture, AI/agent/Harness design, technical planning or review, implementation, fixes, prompts, runtime Skills, tests, diagnosis, builds, deployment, rollback, and verification. Design work must inspect the official DeepSeek Harness repository before concluding; do not use for unrelated projects. |
+
+## Nemo 博客 CLI
+
+`nemo-blog-development/` 自带完整 CLI 和经过线上哈希核验的公开源码快照。复制整个 Skill 后，在该目录运行：
+
+```sh
+python3 scripts/install.py
+nemo auth login
+nemo doctor --check-auth
+nemo publish --dry-run
+```
+
+Windows 使用 `python scripts/install.py`。每台电脑首次配置自己的阿里云授权，密钥不随 Skill 或 Git 分发；安装器会创建独立依赖环境和默认博客目录。新电脑迁移最新内容、草稿，以及多电脑发布冲突处理，见 [CLI 使用说明](nemo-blog-development/references/cli.md)。
 
 ## 本机同步范围
 
