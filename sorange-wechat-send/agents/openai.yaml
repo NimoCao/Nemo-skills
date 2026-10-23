@@ -1,0 +1,4 @@
+interface:
+  display_name: "SOrange 内部群发送"
+  short_description: "通过 1 号 Android 手机向 SOrange 微信内部群发送文字、文件与图片并核验"
+  default_prompt: "使用 $sorange-wechat-send，通过 1 号手机把这份文件发到 SOrange 内部群，并带上我指定的备注。"

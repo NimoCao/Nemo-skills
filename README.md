@@ -13,7 +13,7 @@ Nemo 的 AI Skills 工具箱。
 
 ## 当前 Skill
 
-当前共有 **26 个顶层 Skill**，另含 `video-use/skills/manim-video` 数学动画子 Skill。
+当前共有 **28 个顶层 Skill**，另含 `video-use/skills/manim-video` 数学动画子 Skill。
 
 | Skill | 用途 |
 | --- | --- |
@@ -26,7 +26,7 @@ Nemo 的 AI Skills 工具箱。
 | `document-layout-preferences` | Apply this user's saved layout preferences when creating or editing Chinese Word contracts and quotations, or learn new preferences from their manual formatting edits. Use alongside the documents skill for DOCX work; do not impose this layout on unrelated document types or a different supplied template. |
 | `football-betting-recommender` | Generic football betting recommendation router for pre-match and live/in-play analysis. Use when the user asks for 足球下注建议, 赛前推荐, 临场/滚球建议, 亚盘/让球, 大小球, 胜平负, 串关, 波胆, 比分, 对冲, 止盈, 补仓, or asks to analyze a match using the user's betting strategy. |
 | `football-betting-review` | Generic football betting review and ledger skill. Use when the user asks to record betting screenshots or text tickets, extract bet details, append or update a review workbook, settle results, summarize ROI, analyze strategy performance, or review football betting discipline. |
-| `fundraising-presentations` | Advise on fundraising strategy and investor communication, or create and materially revise PowerPoint/PPTX presentations and fundraising materials, including fundraising narratives, pitch/BP decks, board decks, and investor updates. Route SOrange BP work through the canonical HTML pipeline, native editable decks through the Presentations skill, and deliver every changed PPTX as a Feishu PPT plus slide-by-slide script pair unless the user explicitly requests local-only delivery. Do not use for read-only reviews; use reviews instead. |
+| `fundraising-presentations` | Advise on fundraising and investor communication, or create and materially revise presentations, including pitch/BP decks, board decks, investor updates and SOrange customer solution decks. Use canonical HTML for SOrange BP and customer materials, and the Presentations skill for native editable decks. Keep review drafts local; deliver approved final decks to Feishu with a slide-by-slide script unless the user requests local-only delivery. Use reviews for read-only critique. |
 | `github-commit-push-pr` | Safely deliver local Git changes to GitHub end to end: inspect the worktree, sync a feature branch with its base, run relevant validation, stage only intended files, commit, push, authenticate GitHub CLI, and create or reuse a pull request. Use when the user asks to 提交、同步、推送到 GitHub, commit and push a branch, submit a PR to main, or troubleshoot GitHub keys, tokens, SSH, or gh authentication. Do not use for read-only reviews, deployments, releases, or merging a PR unless the user explicitly asks for those actions. |
 | `guided-writer` | Helps users write articles by conducting an interactive Q&A session to gather ideas and inspiration. Once enough info is gathered, synthesizes the material and invokes insight-essay-writer to produce the final Nemo-style insight essay, then generates platform-specific title options. Invoke when user wants to write an article but lacks inspiration or tends to diverge. |
 | `hyperframes` | Create video compositions, animations, title cards, overlays, captions, voiceovers, audio-reactive visuals, and scene transitions in HyperFrames HTML. Use when asked to build any HTML-based video content, add captions or subtitles synced to audio, generate text-to-speech narration, create audio-reactive animation (beat sync, glow, pulse driven by music), add animated text highlighting (marker sweeps, hand-drawn circles, burst lines, scribble, sketchout), or add transitions between scenes (crossfades, wipes, reveals, shader transitions). Covers composition authoring, timing, media, and the full video production workflow. For dev-loop CLI commands (init, lint, inspect, preview, render) see the hyperframes-cli skill; for asset preprocessing commands (tts, transcribe, remove-background) see the hyperframes-media skill. |
@@ -38,6 +38,8 @@ Nemo 的 AI Skills 工具箱。
 | `sorange-debug-run` | Safely start or reuse the SOrange desktop live-debug app when the user says “run一下”, “跑 debug”, “启动调试版”, or “1” in a SOrange repository. Checks filesystem safety, dependencies and an explicitly selected runtime artifact, launches detached, and diagnoses startup progress. Not for generic projects, packaging, deployment, Git synchronization, or destructive resets. |
 | `sorange-evaluator` | 用于设计、编排、执行和报告 SOrange 猎头 Agent 产品评测。适用于简历解析、JD 解析、人才管理、JD-候选人匹配、沟通策略、人才扩池等评测任务；评测时以本地能力规格、JD/CV panel 和当前 SOrange 工作台状态为准。 |
 | `sorange-project-development` | Route every implementation change in the SOrange Origin desktop repository through its current project contracts. Use for any code, configuration, dependency, build, test, prompt, Skill, Tool, documentation, migration, bug fix, feature, or refactor change in that repository. Read applicable AGENTS/README/current docs before editing, preserve SOrange and DSH ownership boundaries, validate proportionally, and review the actual final diff. Do not use for generic projects, read-only explanations, production website deployment, or a pure debug-run request. |
+| `sorange-release` | 完成 SOrange 桌面版的版本迭代与安装包交付，包括修复验证、同步版本、合并远端、公司签名打包、公证、下载与升级验收、发布及按平台推荐更新。适用于用户要求发新版或把已验证修复打成安装包；不用于单纯查日志或一般代码修改。 |
+| `sorange-wechat-send` | 通过 1 号 Android 手机向 SOrange（用户也称 Sorin）微信内部群发送文字、文件或图片，并核验发送结果。用于用户要求发到这个内部群、发消息到群里或沿用已建立的手机发送链路；明确指定飞书时按飞书处理，不把两个群混为一谈。 |
 | `text-card-renderer` | Deterministically render exact Chinese text into SVG and PNG social cards. Use for 小红书备忘录图, 苹果备忘录风长文字图, 公众号逻辑图, X 信息图, 金句图, 清单图, 框架图, 对照图, or whenever image text must be accurate and should not use AI image generation. |
 | `trade-review-updater` | Use when updating the user's stock/ETF trade review workbook: fetch latest Eastmoney quotes and daily K-line data, apply FIFO sells, calculate per-lot P&L, support-based stop loss, and non-gold staged take-profit recommendations, then regenerate the Excel review file. |
 | `video-use` | Edit any video by conversation. Transcribe, cut, color grade, generate overlay animations, burn subtitles — for talking heads, montages, tutorials, travel, interviews. No presets, no menus. Ask questions, confirm the plan, execute, iterate, persist. Production-correctness rules are hard; everything else is artistic freedom. |
@@ -59,7 +61,7 @@ Windows 使用 `python scripts/install.py`。每台电脑首次配置自己的�
 
 ## 本机同步范围
 
-2026-10-18 从本机个人 Skill 目录同步 22 个顶层目录。同名 Skill 的正文、脚本、参考资料和模板整体以本地版本为准；远端独有 Skill 保留。目录内的有效软链接已转换为实际文件，避免另一台电脑依赖本机路径。
+2026-10-23 检查本机 28 个个人顶层 Skill，本轮同步 `fundraising-presentations` 的客户方案模板与证据工作流，并补充 `sorange-release`、`sorange-wechat-send`。逐文件比较本机、仓库与上次共同版本，纳入本机新增和修改，保留仓库后续更新及独有文件；双边不同修改须先合并，避免旧安装副本覆盖新版。目录内的有效软链接转换为实际文件，避免另一台电脑依赖本机路径。
 
 上传内容不包含 Codex 系统 Skill、官方插件缓存、Python 虚拟环境、`node_modules`、登录凭据或个人运行数据。插件提供的文档、表格、演示文稿、PDF、浏览器等能力需要在目标电脑另外安装对应官方插件；复制 Skill 文件不会安装它依赖的 MCP 服务、CLI 或软件。
 

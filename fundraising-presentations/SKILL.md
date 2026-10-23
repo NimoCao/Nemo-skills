@@ -1,6 +1,6 @@
 ---
 name: fundraising-presentations
-description: Advise on fundraising strategy and investor communication, or create and materially revise PowerPoint/PPTX presentations and fundraising materials, including fundraising narratives, pitch/BP decks, board decks, and investor updates. Route SOrange BP work through the canonical HTML pipeline, native editable decks through the Presentations skill, and deliver every changed PPTX as a Feishu PPT plus slide-by-slide script pair unless the user explicitly requests local-only delivery. Do not use for read-only reviews; use reviews instead.
+description: Advise on fundraising and investor communication, or create and materially revise presentations, including pitch/BP decks, board decks, investor updates and SOrange customer solution decks. Use canonical HTML for SOrange BP and customer materials, and the Presentations skill for native editable decks. Keep review drafts local; deliver approved final decks to Feishu with a slide-by-slide script unless the user requests local-only delivery. Use reviews for read-only critique.
 metadata:
   short-description: 融资叙事、BP、PPT 与投资人沟通统一工作流
 ---
@@ -28,12 +28,22 @@ For investor updates, board materials, investor emails, bad-news communication, 
 
 ### SOrange fundraising BP
 
-For a new or materially revised SOrange fundraising BP, or when the user explicitly requires canonical HTML, deterministic slide images, or the bundled SOrange template, read [references/bp-html-workflow.md](references/bp-html-workflow.md) completely.
+For a new or materially revised SOrange fundraising BP, including its canonical HTML and deterministic slide images, read [references/bp-html-workflow.md](references/bp-html-workflow.md) completely. Use the customer route below for customer solutions and website-style sales templates.
 
 - Use `deck.html` as the single visual source of truth.
 - Generate PNG, PDF, and PPTX only as downstream derivatives after HTML validation.
 - Use the narrative reference first only when the story itself must be created or materially changed.
 - The bundled renderer is specialized for the SOrange standard template and legacy recovery. Do not present it as a general HTML-deck engine for unrelated companies.
+
+### SOrange customer solutions and website-style templates
+
+For SOrange customer-facing solution decks, product proposals, quotations in slides, or an explicit request to replace the old visual style with the current website style, read [references/customer-html-workflow.md](references/customer-html-workflow.md).
+
+- Preserve the canonical HTML → validated slide PNG → PPTX/PDF production model and existing renderer.
+- Use the website-derived sales templates for this route. The fundraising BP's black/lime visual and narrative conventions do not constrain customer materials.
+- Use the single unified customer template: full warm-black cover, whole-page dark/light variants, and one title, one subtitle, and body content per page. Do not restart four-style selection.
+- Re-read current product and pricing sources before filling customer slides; amounts in template samples are dated examples.
+- For product demonstrations, business capability maps or multiple audience editions, read [references/customer-evidence-and-storylines.md](references/customer-evidence-and-storylines.md). Use real product evidence, and give each audience its own purchase logic while sharing the visual template.
 
 ### Native editable presentation
 

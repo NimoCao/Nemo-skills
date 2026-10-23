@@ -1,0 +1,72 @@
+[
+  {
+    "n": 1,
+    "layout": "hero",
+    "variant": "cover",
+    "theme": "dark",
+    "title": "给每位顾问，一位 AI 工作伙伴。"
+  },
+  {
+    "n": 2,
+    "layout": "split",
+    "variant": "comparison",
+    "theme": "light",
+    "title": "把重复工作交给 Agent。"
+  },
+  {
+    "n": 3,
+    "layout": "grid",
+    "variant": "capabilities",
+    "theme": "dark",
+    "title": "一份委托，接起整条招聘工作。"
+  },
+  {
+    "n": 4,
+    "layout": "canvas",
+    "variant": "workflow",
+    "theme": "light",
+    "title": "从一个真实岗位，开始合作。"
+  },
+  {
+    "n": 5,
+    "layout": "split",
+    "variant": "product",
+    "theme": "dark",
+    "title": "让工作过程，看得见、接得上。"
+  },
+  {
+    "n": 6,
+    "layout": "grid",
+    "variant": "review",
+    "theme": "light",
+    "title": "用一项真实任务，判断是否适合。"
+  },
+  {
+    "n": 7,
+    "layout": "hero",
+    "variant": "statement",
+    "theme": "dark",
+    "title": "先把一项工作做好，再扩展到整个团队。"
+  },
+  {
+    "n": 8,
+    "layout": "grid",
+    "variant": "pricing",
+    "theme": "light",
+    "title": "按团队规模，选择购买方式。"
+  },
+  {
+    "n": 9,
+    "layout": "canvas",
+    "variant": "rollout",
+    "theme": "light",
+    "title": "从演示，到团队启用。"
+  },
+  {
+    "n": 10,
+    "layout": "hero",
+    "variant": "closing",
+    "theme": "dark",
+    "title": "带上你的岗位，开始第一份委托。"
+  }
+]

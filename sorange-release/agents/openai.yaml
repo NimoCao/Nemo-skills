@@ -1,0 +1,4 @@
+interface:
+  display_name: "SOrange 版本迭代与发布"
+  short_description: "从修复验证、合并版本到公司签名安装包验收、发布和设置推荐更新"
+  default_prompt: "使用 $sorange-release 完成本轮 SOrange 版本迭代，合并远端、打包并验收安装包，发布后设置推荐更新。"
