@@ -1,6 +1,6 @@
 ---
 name: sorange-debug-run
-description: Safely start or reuse the SOrange desktop live-debug app when the user says “run一下”, “跑 debug”, “启动调试版”, or “1” in a SOrange repository. Checks filesystem safety, dependencies and an explicitly selected runtime artifact, launches detached, and diagnoses startup progress. Not for generic projects, packaging, deployment, Git synchronization, or destructive resets.
+description: Start or refresh the local SOrange desktop Debug preview for “重新 run debug”, “跑 debug”, “启动调试版”, or the established “1” shortcut. Reuse the selected Agent runtime for desktop-only changes and tell the user as soon as they can try the UI. Covers local preview and startup diagnosis.
 ---
 
 # SOrange Debug Run
@@ -11,9 +11,9 @@ Use only when the repository has `scripts.dev:app:debug`, `apps/desktop/scripts/
 
 ## Operating contract
 
-- Preserve a healthy same-repository debug session. A packaged `/Applications/SOrange.app` is not that session. Never restart or reinstall merely because the user says run again.
+- Reuse a healthy same-repository Debug session for a plain start. An explicit restart authorizes replacing that checkout's verified Debug launcher. Preserve the packaged app, other worktrees and unrelated processes.
 - Inspect first. A cloud-managed/dataless source, Git administration, dependency or output location is not a safe new-build environment. `.gitignore` and a directory named `.cache` do not exclude cloud sync. Do not enumerate or delete placeholder trees to make inspection pass.
-- Select an exact Artifact path with `--artifact` or `SORANGE_DSH_ARTIFACT_DIR`; absent these, only the same repository's recorded run can supply a path. Never pick the newest cache directory, and never silently replace an explicit selection.
+- Honor an explicit Artifact selection. Otherwise use this checkout's desktop runtime resolver (including its local environment and registered `.cache/deepseek-harness-runtime/dev-selection.json`) and pass the resolved path to the helper. Older checkouts can use their verified same-repository run record. Never pick the newest cache directory or silently substitute for an invalid selection.
 - Artifact integrity and source freshness are different. Commit, directory name, timestamp, process health and an old workspace build output do not prove current uncommitted source was compiled. Never call `freshness: unknown` current.
 - Keep one installer and one launcher per repository. Use the repository-pinned package manager; never let global pnpm repair workspace policy.
 - Use the repository's existing build/launch entrypoint. Do not create another build pipeline, overlay a verified immutable Artifact, or silently skip builds.
@@ -23,9 +23,13 @@ Use only when the repository has `scripts.dev:app:debug`, `apps/desktop/scripts/
 
 ## Fast default workflow
 
-Keep ordinary run requests short. Do not read the recovery reference, dump full logs, or inspect source documentation unless the helper reports a blocker that requires it. A pure run request does not repeat repository-wide `pnpm check`/`pnpm test` or a prior development review.
+“重新 run debug” or “把刚改的这版跑起来，我点一下” means deliver a local interactive preview. Keep the launcher's own build and startup checks. Omit full-repository `pnpm check` / `pnpm test`, real-model acceptance and packaging from a preview-only request. If the task separately requires broader validation, notify the user when the preview is ready, then continue that work independently of the live session. Honor an explicit request to test before launch.
 
-Decide the target before inspecting: **reuse** means the user only wants the app running; **refresh** means they explicitly expect recently changed source in the app (including a run immediately after implementation). Reuse never triggers a cold Artifact build. Refresh requires source-to-Artifact provenance; a healthy but older app is not completion of refresh. Do not infer refresh merely from a dirty worktree.
+Choose the build from the changes the user wants to try, using the actual build inputs when ownership is unclear.
+
+- **Start or show Debug.** If the current checkout's session is healthy, hand it back immediately.
+- **Restart or preview desktop changes.** For an explicit restart, relaunch once via the normal `pnpm dev:app:debug` entrypoint with the same verified runtime. The entrypoint builds the desktop shell, Electron main/preload and desktop-side dependencies. For a preview without an explicit restart, an already healthy renderer with verified hot reload of the requested edit also suffices. The helper's generic Artifact freshness of `unknown` does not trigger a runtime rebuild for desktop-only changes.
+- **Preview changes shipped inside the Agent runtime.** Bundled root UI, Agent surface, plugins, tools and bundled Skills come from the immutable Artifact. For changes to these inputs (including mixed desktop/runtime edits), use a verified Artifact that contains the requested edits. If that evidence is missing or the payload is stale, follow [the runtime freshness procedure](references/recovery.md#new-ui--artifact-freshness) and build once before switching. Unrelated dirty files do not justify a cold build.
 
 1. Inspect the exact repository, passing the intended Artifact when known:
 
@@ -33,13 +37,17 @@ Decide the target before inspecting: **reuse** means the user only wants the app
    node <skill-directory>/scripts/sorange-debug.mjs inspect --repo <repository-root> --artifact <artifact-path> --json
    ```
 
-   Omit `--artifact` only when reusing the same repository's recorded selection. `--json` is intentionally compact: it reports counts plus problematic paths, not every safe path. Use `--verbose` only after a blocker requires exact inspected-path evidence. Do not convert an incomplete/timed-out check into success.
+   For a plain start, inspect the running session first. When a new launch is needed, resolve the intended Artifact before stopping an old session. With the current checkout, run this from its root using the same Node as desktop, and pass its output as `--artifact` unless the user supplied a path:
 
-   In refresh mode, establish Artifact freshness **before any new launch or replacement** using **New UI / Artifact freshness** in the recovery reference. If the selected Artifact is provably current, reuse a healthy app or start it once. If it is stale **or its freshness is unknown**, prepare one fresh Artifact using the repository's existing builder, then verify source-to-output provenance and integrity before replacing the old app. If fresh provenance cannot be established safely, preserve the old app and report the missing evidence; do not start an old build first. An `inspect` fast path may report the running Artifact even when another `--artifact` was supplied; do not mistake that for verification of the new candidate.
+   ```bash
+   node --env-file-if-exists=.env.local --input-type=module -e 'import {resolveDevRuntimeArtifact} from "./apps/desktop/scripts/dev-runtime-selection.mjs"; console.log((await resolveDevRuntimeArtifact()).artifactDirectory)'
+   ```
+
+   A healthy inspection reports the **running** Artifact even when another path was supplied. Use the recovery reference only for a relevant blocker or a change to bundled inputs.
 
 2. Route on the result:
 
-   - `healthy` in reuse mode: stop immediately and preserve the existing app. Do not run repository, dependency, Artifact, visual, or source-freshness checks merely to reconfirm a healthy session. Report the actual session identity and its recorded Artifact/log; do not describe an unrelated selected candidate as already running. In refresh mode, preserve it while checking the requested source/Artifact provenance as above.
+   - `healthy`: hand back a suitable running session for a plain start or verified hot reload. When a restart or new build is needed, recheck ownership, stop only that checkout's verified old launcher and its children, then inspect/start once. For a session started by another tool, see [existing sessions](references/recovery.md#existing-or-partial-sessions).
    - `blocked`: read only the matching section of [references/recovery.md](references/recovery.md). Never print the whole reference or retry the full inspection unchanged. In particular, do not repair dependencies or build inside a reported cloud-managed tree.
    - `ready_to_start`: launch using the same exact selection:
 
@@ -49,15 +57,15 @@ Decide the target before inspecting: **reuse** means the user only wants the app
 
      Start performs the repository's full Artifact integrity verification before launching detached. This is a separate timed phase; inspect is not a replacement for checksum verification.
 
-3. Poll the returned run state at roughly 30-second intervals:
+3. For a warm start, check the returned run state after the desktop build is likely to have finished (typically within tens of seconds), then every few seconds near readiness. Space out checks during a cold build:
 
    ```bash
    node <skill-directory>/scripts/sorange-debug.mjs status --repo <repository-root> --state <returned-state.json> --json
    ```
 
-   Status is a read-only snapshot, not a background watchdog. Do not separately `tail` the log while status shows continuing progress. For an ordinary warm start, three compact status reads are normally enough to cover the current full Desktop build. When an incomplete startup has no progress for 60 seconds, read only a short tail from its exact log and diagnose its exact process. Healthy idle apps are not stalled. Preserve evidence and stop only the verified failed launch group when a stage is genuinely stuck; do not leave it unattended and do not restart the same failed command unchanged. Print only status, phase and blockers from the JSON; do not feed the full process inventory or logs back into the conversation on every poll.
+   Status is a read-only snapshot. When startup has no progress for 60 seconds, read a short tail from its exact log and diagnose the owned process. Preserve evidence and stop only a verified failed launch group. Show only relevant phase and blockers.
 
-4. Require the repository-owned launch group, Vite listener, OAuth listener, Electron and DSH process, plus the current run log's Vite-ready, OAuth-listener and `desktop-dsh-client` ready signals. A started PID is not success. Report Artifact integrity/freshness separately.
+4. Confirm the repository-owned Electron and DSH processes, renderer and OAuth listeners, and the current run's renderer, OAuth and `desktop-dsh-client` readiness signals. Immediately tell the user **“Debug 已就绪，可以点「目标入口」了”**, using their actual target when given. If other requested work remains, send this as an immediate update before doing it. If startup fails, identify the failing step and continue diagnosis.
 
 A diagnosed, in-scope repair can be followed by a controlled retry after reinspection. Stop when the same failure recurs without a changed condition, recovery would affect user data/another session, or new authority is needed.
 

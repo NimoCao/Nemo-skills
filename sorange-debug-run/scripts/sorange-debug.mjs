@@ -49,6 +49,12 @@ export function parseArguments(input) {
   return options;
 }
 
+export function debugCallbackPort(state, environment = process.env) {
+  const port = Number(state?.callbackPort ?? environment.PORT ?? 5189);
+  if (!Number.isInteger(port) || port < 1 || port > 65535) throw new Error('Debug callback PORT must be an integer from 1 to 65535');
+  return port;
+}
+
 export function run(program, programArgs, options = {}) {
   if (performance.now() >= inspectionDeadline) return {ok: false, status: null, stdout: '', stderr: 'Inspection time budget exceeded', timedOut: true};
   const result = spawnSync(program, programArgs, {
@@ -127,6 +133,7 @@ function cwdSnapshot() {
 function classifyProcess(commandLine) {
   if (commandLine.startsWith('/Applications/SOrange.app/Contents/MacOS/SOrange')) return 'packaged-app';
   if (commandLine.includes('@deepseek-ai/dsh/lib/bin.js')) return 'dsh';
+  if (/(?:^|[ /])scripts\/dev-renderer\.mjs\s+\d+$/.test(commandLine)) return 'vite';
   if (commandLine.includes('renderer/vite.config.ts') && commandLine.includes('vite')) return 'vite';
   if (/Electron(?:\.app\/Contents\/MacOS\/Electron)? \.$/.test(commandLine)
       || commandLine.includes('electron/cli.js .')) return 'electron-dev';
@@ -258,6 +265,17 @@ function listeningSnapshot(repositoryRoot, cwdByPid) {
     }
   }
   return listenersByPort;
+}
+
+export function rendererPort(processes, listenersByPort) {
+  const renderer = processes.find((item) => item.kind === 'vite');
+  if (renderer) {
+    // Vite may select the next free port when the requested one is occupied.
+    for (const [port, listeners] of listenersByPort) {
+      if (listeners.some((item) => item.pid === renderer.pid)) return port;
+    }
+  }
+  return renderer?.port ?? 5173;
 }
 
 function launchAgents() {
@@ -545,7 +563,7 @@ function readBoundedLog(filename, size) {
 
 export function logReadiness(text) {
   return {
-    vite: /\bVITE\b[^\n]*\bready in\b/i.test(text),
+    vite: /^\[dev\] renderer: http:\/\/127\.0\.0\.1:\d+\/?\s*$/m.test(text) || /\bVITE\b[^\n]*\bready in\b/i.test(text),
     oauth: /SOrange OAuth callback listener at http:\/\/127\.0\.0\.1:\d+/.test(text),
     dsh: /\[desktop-dsh-client\]\s+ready\s+origin=http:\/\/127\.0\.0\.1:\d+/.test(text),
   };
@@ -620,11 +638,12 @@ export function inspect(repositoryRoot, options = {}) {
   const association = recorded?.association ?? associateRun(null, processes, outputs);
   const reusableStateArtifact = association.status === 'verified' || repositoryProcesses.length === 0 ? runState?.artifact : undefined;
   const artifactPath = chooseArtifact({explicit: options.artifact, environment: process.env.SORANGE_DSH_ARTIFACT_DIR, stateArtifact: reusableStateArtifact});
-  const viteProcess = repositoryProcesses.find((item) => item.kind === 'vite');
-  const vitePort = viteProcess?.port ?? 5173;
-  const ports = [vitePort, 5189].map((port) => ({
-    port,
-    role: port === vitePort ? 'vite' : 'oauth',
+  const vitePort = rendererPort(association.status === 'verified'
+    ? repositoryProcesses.filter((item) => association.processIds.includes(item.pid))
+    : repositoryProcesses, listenersByPort);
+  const callbackPort = debugCallbackPort(association.status === 'verified' ? runState : null);
+  const ports = [{port: vitePort, role: 'vite'}, {port: callbackPort, role: 'oauth'}].map(({port, role}) => ({
+    port, role,
     listeners: listenersByPort.get(port) ?? [],
   }));
   const {progress, healthy, logError} = inspectSession({association, state: runState, processes, ports});
@@ -844,6 +863,7 @@ try {
     env: {
       ...process.env,
       SORANGE_DSH_ARTIFACT_DIR: report.selectedArtifact.path,
+      PORT: String(report.ports.find(item => item.role === 'oauth').port),
     },
     stdio: ['ignore', logDescriptor, logDescriptor],
   });
@@ -868,6 +888,7 @@ const started = {
   commit: report.git.commit,
   artifact: report.selectedArtifact.path,
   artifactIntegrity: report.selectedArtifact.integrity,
+  callbackPort: report.ports.find(item => item.role === 'oauth').port,
   sourceFreshness: report.selectedArtifact.freshness,
   quarantines: report.runState?.quarantines ?? [],
   logPath,

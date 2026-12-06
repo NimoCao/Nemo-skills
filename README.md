@@ -13,7 +13,7 @@ Nemo 的 AI Skills 工具箱。
 
 ## 当前 Skill
 
-当前共有 **28 个顶层 Skill**，另含 `video-use/skills/manim-video` 数学动画子 Skill。
+当前共有 **29 个顶层 Skill**，另含 `video-use/skills/manim-video` 数学动画子 Skill。
 
 | Skill | 用途 |
 | --- | --- |
@@ -35,8 +35,9 @@ Nemo 的 AI Skills 工具箱。
 | `personal-trainer` | Act as a complete, evidence-based personal trainer AND nutritionist coach for one athlete. Programmes training with RPE-based progressive overload, logs sessions, tracks progress, calculates nutrition targets (TDEE/macros), builds meal plans, and maintains a persistent athlete profile + lift log across conversations. Use whenever the user wants: a training programme, to log a workout, progress/plateau analysis, an exercise swap or deload, calorie/macro targets, a meal plan, fat-loss/cutting advice, supplement guidance, or general gym + diet coaching. |
 | `review-pr-regressions` | 系统审查 PR 或版本升级的功能变化、设计意图和回退，覆盖完整用户链路、异步状态、数据迁移及跨仓兼容，并在用户授权修复时验证修复。适用于合并前审查或升级回退排查，不用于普通编码任务的无关全面审计。 |
 | `reviews` | Review artifacts with automatic intent routing and decision-ready findings. Use when the user asks to review, evaluate, challenge, audit, pressure-test, 查漏补缺, 帮我看看, or 给意见 on a BP/business plan, pitch deck, fundraising narrative, VC firm or partner, investor update, board material, product or system architecture, technical design, implementation plan, migration, workflow, code change, or any artifact whose review intent is unclear. Route fundraising and investor cases through the internal financing module; route product, architecture, technical, risk, and general cases through the internal red-team module, which is also the fallback. |
-| `sorange-debug-run` | Safely start or reuse the SOrange desktop live-debug app when the user says “run一下”, “跑 debug”, “启动调试版”, or “1” in a SOrange repository. Checks filesystem safety, dependencies and an explicitly selected runtime artifact, launches detached, and diagnoses startup progress. Not for generic projects, packaging, deployment, Git synchronization, or destructive resets. |
+| `sorange-debug-run` | 在本机启动或刷新 SOrange Debug。按改动复用或重建 Agent 运行时，桌面界面与对话服务就绪后即可试用。 |
 | `sorange-evaluator` | 用于设计、编排、执行和报告 SOrange 猎头 Agent 产品评测。适用于简历解析、JD 解析、人才管理、JD-候选人匹配、沟通策略、人才扩池等评测任务；评测时以本地能力规格、JD/CV panel 和当前 SOrange 工作台状态为准。 |
+| `sorange-phone-onboarding` | 将新 Android 手机接入 SOrange，完成配对、输入法和显示设置、服务注册与验收，也支持只读盘点。 |
 | `sorange-project-development` | Route every implementation change in the SOrange Origin desktop repository through its current project contracts. Use for any code, configuration, dependency, build, test, prompt, Skill, Tool, documentation, migration, bug fix, feature, or refactor change in that repository. Read applicable AGENTS/README/current docs before editing, preserve SOrange and DSH ownership boundaries, validate proportionally, and review the actual final diff. Do not use for generic projects, read-only explanations, production website deployment, or a pure debug-run request. |
 | `sorange-release` | 完成 SOrange 桌面版的版本迭代与安装包交付，包括修复验证、同步版本、合并远端、公司签名打包、公证、下载与升级验收、发布及按平台推荐更新。适用于用户要求发新版或把已验证修复打成安装包；不用于单纯查日志或一般代码修改。 |
 | `sorange-wechat-send` | 通过 1 号 Android 手机向 SOrange（用户也称 Sorin）微信内部群发送文字、文件或图片，并核验发送结果。用于用户要求发到这个内部群、发消息到群里或沿用已建立的手机发送链路；明确指定飞书时按飞书处理，不把两个群混为一谈。 |
@@ -61,7 +62,7 @@ Windows 使用 `python scripts/install.py`。每台电脑首次配置自己的�
 
 ## 本机同步范围
 
-2026-10-23 检查本机 28 个个人顶层 Skill，本轮同步 `fundraising-presentations` 的客户方案模板与证据工作流，并补充 `sorange-release`、`sorange-wechat-send`。逐文件比较本机、仓库与上次共同版本，纳入本机新增和修改，保留仓库后续更新及独有文件；双边不同修改须先合并，避免旧安装副本覆盖新版。目录内的有效软链接转换为实际文件，避免另一台电脑依赖本机路径。
+2026-12-06 核对了本机 29 个个人顶层 Skill。本轮更新 `sorange-debug-run` 与 `reviews`，新增 `sorange-phone-onboarding`。逐文件比较本机、仓库与上次共同版本，纳入本机新增和修改，保留仓库后续更新及独有文件；双边不同修改须先合并，避免旧安装副本覆盖新版。目录内的有效软链接转换为实际文件，避免另一台电脑依赖本机路径。
 
 上传内容不包含 Codex 系统 Skill、官方插件缓存、Python 虚拟环境、`node_modules`、登录凭据或个人运行数据。插件提供的文档、表格、演示文稿、PDF、浏览器等能力需要在目标电脑另外安装对应官方插件；复制 Skill 文件不会安装它依赖的 MCP 服务、CLI 或软件。
 

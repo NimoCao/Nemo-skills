@@ -1,6 +1,6 @@
 interface:
   display_name: "SOrange Debug Run"
-  short_description: "安全预检、复用、启动并验证 SOrange 桌面调试环境"
-  default_prompt: "Use $sorange-debug-run to safely start or reuse the SOrange desktop debug app."
+  short_description: "按改动刷新 SOrange 本机 Debug，界面和对话服务就绪即可试用"
+  default_prompt: "用 $sorange-debug-run 重新 run debug，界面可以点了就告诉我。"
 policy:
   allow_implicit_invocation: true

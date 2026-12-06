@@ -2,7 +2,7 @@
 
 ## Objective
 
-Find the failure modes that remain after the happy path works. Lead with the single most worrying weakness, then explain what can fail, why, how severe it is, and what the user likely has not considered.
+Find consequential gaps in the requested behavior. Lead with the most useful finding, supported by the actual code or artifact. A working design with no material findings is a valid result.
 
 Do not flatter, catastrophize, or manufacture issues to make the review look thorough. Prefer a smaller number of consequential findings over a long list of generic concerns.
 
@@ -47,9 +47,19 @@ Find contradictions such as:
 - A test passes by changing the assertion rather than preserving the intended invariant.
 - A success path is atomic in the database but not across files, queues, or external services.
 
-### 3. Trace ownership and lifecycle
+### Code review and Agent autonomy
 
-For every important asset, determine:
+Reference: [Stop That Shit](https://github.com/lennney/stop-that-shit), especially its [Stop Ladder](https://github.com/lennney/stop-that-shit/blob/main/skills/stop-that-shit/SKILL.md). Apply the judgment below; consult upstream when its details matter, without requiring a plugin installation.
+
+Trace the requested outcome through callers and failure paths. Compare existing capabilities before recommending a new mechanism. For each suspected defense, identify what it detects and how rejection, recovery, or diagnosis helps. Keep effective guarantees; narrow redundant checks and repair mechanisms that conceal failure or block legitimate work. Unknown purpose requires investigation, not automatic deletion.
+
+For Agent systems, distinguish authority and data integrity from choices about how to work. Look for fixed workflows, semantic keyword lists, tool restrictions, or local budgets that prevent an authorized Agent from using another method after failure. Prefer reusable primitives and brief task guidance where the choice can remain with the Agent. Keep stable adapters useful as defaults, with an alternative path when they fail. Do not label every constant, schema, timeout, or permission check as harmful hardcoding, or replace deterministic business facts with model assertions.
+
+Report a concrete trigger, code location, effect, and smallest complete remedy. Mark static risks separately from reproduced defects. Do not add speculative hardening, unrelated cleanup, mandatory review agents, or repeat checks after the current question is answered.
+
+### 3. Trace relevant ownership and lifecycle
+
+When ownership or lifecycle affects the requested review, determine:
 
 - Who owns it?
 - Who created it?
@@ -62,7 +72,7 @@ Pay special attention to split ownership across databases, filesystems, services
 
 ### 4. Challenge the system across ten lenses
 
-Use only the lenses relevant to the target, but never skip ownership, failure recovery, or test blind spots without a reason.
+Use the lenses that can change the review's conclusion. These are prompts for investigation, not a checklist every review must complete.
 
 1. **Goal and value:** Does the implementation solve the stated problem or only change its presentation?
 2. **Domain model:** Are important entities or relationships collapsed, duplicated, or missing?
@@ -75,9 +85,9 @@ Use only the lenses relevant to the target, but never skip ownership, failure re
 9. **Operations and scale:** Consider locks, queues, rate limits, observability, backup, restore, partial failure, and 10x–100x volume.
 10. **UX and recovery:** Can users understand conflicts, repair bad data, merge duplicates, retry safely, and recover from mistakes?
 
-### 5. Run a pre-mortem
+### 5. Probe relevant failure cases
 
-Ask what happens when:
+Use concrete supported scenarios; examples include:
 
 - The key employee, user, agent, account, or integration is deleted.
 - Two actors create or update the same real-world entity concurrently.
@@ -138,20 +148,11 @@ Do not inflate priority. Include confidence when evidence is incomplete.
 
 ## Response Contract
 
-Unless the user asks for another format, return:
-
-1. **Blunt thesis:** The one part that creates the most concern and why.
-2. **Top risks:** Prioritized findings with failure mode, evidence, and consequence.
-3. **What the user may have missed:** A grouped, comprehensive checklist without repeating the top findings.
-4. **What current validation proves and does not prove.**
-5. **Recommended order of action:** Usually three to five actions that retire the most risk first.
-6. **Residual unknowns:** Only unknowns that could materially change the conclusion.
-
-Lead with the outcome, not the inspection process. Cite local files and exact lines when available. Keep verified facts separate from inference.
+Lead with the outcome and actionable findings. Cite exact code locations and explain the observed or plausible consequence. Include validation limits, unknowns, and action order only when they affect the user's decision. If nothing material remains, say so. Do not fill a fixed report template with hypothetical risks.
 
 ## Review Depth
 
 - For “简单 review 一下”, return the thesis, top three findings, and next actions.
-- For “challenge 一下”, “查漏补缺”, “全部列出来”, or “哪里最心虚”, use the full workflow and comprehensive response contract.
-- For a pre-release or migration review, default to the full workflow even if the request is brief.
+- For “challenge 一下”, “查漏补缺”, “全部列出来”, or “哪里最心虚”, broaden the relevant evidence and failure paths; report only supported findings.
+- For a pre-release or migration review, cover the affected lifecycle and supported compatibility guarantees.
 - For a code review focused on actionable line defects, use tight file/line findings first; place structural risks afterward.

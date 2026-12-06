@@ -16,7 +16,7 @@ Read only the section matching the actual blocker. A run request is not permissi
 - Resolve PIDs by current working directory, parent and recorded run identity before acting. A name, argv substring or old PID alone is insufficient ownership evidence.
 - The helper binds a current session using its process group, launch identity and stdout log file identity. `recordedRunState` is historical evidence, not proof of a running session; use `runningSession` only when association is verified. Legacy records without sufficient identity remain unverified, and their live processes must still be protected.
 - A wrapper PID exiting does not mean all of its children stopped. Diagnose surviving owned processes instead of reading a dead run's log as current or launching another copy.
-- Reuse a healthy same-repository app. Leave packaged apps and other worktrees alone.
+- A manual or Antigravity launch may have no helper state file. Match the live launcher and its descendants by checkout cwd, parent chain, actual listener ownership, selected runtime and current launch output. For a plain start, reuse it once readiness is confirmed. For an explicit restart, gracefully stop only the verified Debug process tree, confirm its listeners have closed, then use the helper. A process group shared with the editor or shell must never receive a group signal. If ownership is ambiguous, preserve the session.
 - For a failed launch owned by this operation, save the last phase/log/process evidence, stop only its verified group, and reinspect. A health check that cannot establish ownership must fail closed.
 - Never install keepalive/auto-restart jobs for a one-off run. Existing launchd jobs require checking their definition, target and state; plain run does not authorize deleting them.
 
@@ -33,7 +33,7 @@ Ordinary run does not authorize a broad cache cleanup. Explicit cleanup requests
 
 ## Missing or invalid Artifact
 
-- Use only an explicitly selected path or the same repository's recorded path. An invalid explicit selection is a blocker, never permission to switch to another cached candidate.
+- Use the exact path selected by the user or by this checkout's desktop runtime resolver. Older checkouts can reuse the recorded same-repository path. An invalid explicit selection is a blocker, never permission to switch to another cached candidate.
 - For a full standalone integrity check:
 
   ```bash
@@ -48,7 +48,7 @@ Ordinary run does not authorize a broad cache cleanup. Explicit cleanup requests
 
 ## New UI / Artifact freshness
 
-- Root UI and Agent surface are served from the selected immutable Artifact. Restarting Electron/Vite does not refresh those bytes.
+- Apply this procedure to requested changes that ship in the immutable Artifact, including the root UI and Agent surface. Desktop-only changes use the warm restart in the main workflow.
 - Record the relevant source inputs before and after the build, including uncommitted changes. Confirm that inputs did not change during the build, the relevant source was actually compiled, and the copied payload equals that fresh output. Reuse existing builder provenance if available.
 - Do not infer freshness from Git commit, directory name/mtime, checksum integrity alone, or comparison with an output that may itself predate the source. The current Artifact manifest does not provide a complete SOrange source-input fingerprint; the helper reports this as `unknown`.
 - If source-to-output provenance cannot be established, keep the old healthy session and explicitly report the missing evidence. Do not bypass the uncertainty by another warm restart.
@@ -56,6 +56,8 @@ Ordinary run does not authorize a broad cache cleanup. Explicit cleanup requests
 - For a UI-motivated run, report which current source/output comparison established freshness. If visual validation was requested, inspect the real Electron window. Otherwise state that runtime readiness and payload freshness are verified, not the visible interaction.
 
 ## No startup progress / port conflicts
+
+- If the packaged App owns the default callback port, preserve it and select a free explicit `PORT` for Debug through the existing launcher, for example `PORT=5190 node .../sorange-debug.mjs inspect/start ...`. The helper records that callback port and uses it for later status; never resolve the conflict by killing a foreign listener. A nondefault Connector callback still requires its provider to accept that callback URL; readiness alone does not prove Connector OAuth acceptance.
 
 - Use the returned state/log pair, not an unrelated newest log in a global temporary directory.
 - After 60 seconds without progress during incomplete startup, inspect the exact command, CPU/wait state, last meaningful log and relevant filesystem metadata. Lack of output alone is not proof of deadlock or permission to kill a healthy app.

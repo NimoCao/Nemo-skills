@@ -14,6 +14,8 @@ Provide one review entry point with two internal paths:
 
 Route by the decision the user needs to make, not by a single keyword. Preserve the selected module's standards instead of mixing every framework into a generic checklist.
 
+For code reviews, use the engineering judgment in [Stop That Shit](https://github.com/lennney/stop-that-shit): trace the current responsibility and callers, prefer existing capabilities, and judge defenses by their actual effect. The red-team module applies these ideas to code and Agent autonomy. This reference does not require installing its hooks or adding a new review process.
+
 ## Select and load the review module
 
 ### Financing review
@@ -53,7 +55,7 @@ If a selected module cannot be read, continue with the fallback protocol below a
 3. Load the smallest sufficient module set.
 4. Separate facts, artifact claims, inferences, and unknowns. Verify time-sensitive external claims when they affect the verdict.
 5. Apply the selected module faithfully, including its priorities and stage-specific standards.
-6. Self-challenge the top findings: remove generic points, check whether the artifact already addresses them, and state what evidence could change the conclusion.
+6. Self-challenge the top findings: remove generic or speculative points, check whether the artifact already addresses them, and distinguish necessary guarantees from unnecessary mechanisms. Reuse sufficient evidence; do not add another scan, test run, or reviewer without a remaining question.
 7. Lead with the decision-relevant verdict, then findings, evidence gaps, and prioritized actions.
 
 When the user asks only for review or diagnosis, do not rewrite the artifact, implement fixes, contact anyone, or mutate external state. Propose changes; execute them only when requested.

@@ -8,7 +8,7 @@ import {
   parseArguments, chooseArtifact, artifactFreshness, inspectArtifact, inspectFilesystem,
   inspectPathSafety, readiness, processBelongsToRepository, main, run, readRunState,
   progressSnapshot, classifyResidue, verifySelectedArtifact, inspect,
-  associateRun, parseProcessSnapshot, logReadiness, inspectSession, gitSummary, compactReport,
+  associateRun, parseProcessSnapshot, rendererPort, logReadiness, inspectSession, gitSummary, compactReport, debugCallbackPort,
 } from './sorange-debug.mjs';
 
 function fixture(t) {
@@ -19,6 +19,14 @@ function fixture(t) {
 const safe = (filename) => ({path: filename, provider: null, dataless: false, unknown: false});
 const directoryEntry = (name) => ({name, isDirectory: () => true});
 const noGit = (root) => ({directory: `${root}/.git`, common: `${root}/.git`});
+
+test('callback port follows the existing launcher PORT and stays bound to a recorded session', () => {
+  assert.equal(debugCallbackPort(null, {}), 5189);
+  assert.equal(debugCallbackPort(null, {PORT: '5190'}), 5190);
+  assert.equal(debugCallbackPort({callbackPort: 5190}, {}), 5190);
+  assert.equal(debugCallbackPort({callbackPort: 5190}, {PORT: '5191'}), 5190);
+  for (const PORT of ['0', '-1', 'NaN', '1.5', '65536', '']) assert.throws(() => debugCallbackPort(null, {PORT}));
+});
 
 test('explicit artifact is pinned even when the environment or prior run points elsewhere', () => {
   assert.equal(chooseArtifact({explicit: '/tmp/chosen', environment: '/tmp/newer', stateArtifact: '/tmp/newest'}), '/tmp/chosen');
@@ -244,6 +252,24 @@ test('healthy requires current-group ownership and all three ready log signals',
   const missingLog = inspectSession({...fixture, association}, () => { throw new Error('not readable'); });
   assert.equal(missingLog.healthy, false);
   assert.equal(missingLog.progress.needsDiagnosis, true);
+});
+
+test('desktop forked renderer becomes ready on its actual port once the conversation service is ready', () => {
+  const fixture = sessionFixture();
+  const [renderer] = parseProcessSnapshot(
+    '102 101 100 Sun Sep  6 01:00:00 2026 00:02 node /repo/apps/desktop/scripts/dev-renderer.mjs 5173',
+    '/repo', new Map([[102, '/repo/apps/desktop']]));
+  const processes = fixture.processes.map((item) => item.pid === renderer.pid ? renderer : item);
+  const listeners = new Map([[5173, [{pid: 999}]], [5174, [{pid: renderer.pid}]]]);
+  const port = rendererPort(processes, listeners);
+  assert.equal(port, 5174);
+  const ports = [{role: 'vite', listeners: listeners.get(port)}, fixture.ports[1]];
+  const association = associateRun(fixture.state, processes, fixture.outputs, fixture.metadata);
+  const ready = (log) => inspectSession({...fixture, association, processes, ports},
+    () => ({readySignals: logReadiness(log)})).healthy;
+  const shellReady = '[dev] renderer: http://127.0.0.1:5174/\nSOrange OAuth callback listener at http://127.0.0.1:5189';
+  assert.equal(ready(shellReady), false);
+  assert.equal(ready(shellReady + '\n[desktop-dsh-client] ready origin=http://127.0.0.1:60300'), true);
 });
 
 test('surviving original-group dev child stays active and stalled after wrapper exits', () => {

@@ -1,0 +1,4 @@
+interface:
+  display_name: "SOrange 新手机接入"
+  short_description: "完成新 Android 手机配对、输入法和虚拟屏准备、环境设置与服务注册验收"
+  default_prompt: "使用 $sorange-phone-onboarding，把新接入的手机完成安装、设置、版本核对并注册到 SOrange 手机服务。"
